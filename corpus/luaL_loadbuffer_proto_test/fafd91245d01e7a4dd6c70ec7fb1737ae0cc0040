@@ -1,0 +1,111 @@
+chunk {
+  stat {
+    whilecycle {
+      condition {
+        unary {
+          unop {
+          }
+          exp {
+            binary {
+              leftexp {
+              }
+              binop {
+                mod: 0
+              }
+              rightexp {
+                binary {
+                  leftexp {
+                    prefixexp {
+                    }
+                  }
+                  binop {
+                    exp: 38
+                  }
+                  rightexp {
+                    tableconstructor {
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+      doblock {
+        block {
+          chunk {
+            stat {
+              forcyclename {
+                name {
+                  name: ""
+                  num: 0
+                }
+                startexp {
+                  tableconstructor {
+                  }
+                }
+                stopexp {
+                  false: 0
+                }
+                doblock {
+                  block {
+                    chunk {
+                      stat {
+                        repeatcycle {
+                          block {
+                            chunk {
+                              laststat {
+                              }
+                            }
+                          }
+                          condition {
+                            binary {
+                              leftexp {
+                                ellipsis: "maxirconst"
+                              }
+                              binop {
+                                mod: 0
+                              }
+                              rightexp {
+                                nil: 0
+                              }
+                            }
+                          }
+                        }
+                      }
+                      stat {
+                        repeatcycle {
+                          block {
+                            chunk {
+                              laststat {
+                              }
+                            }
+                          }
+                          condition {
+                            binary {
+                              leftexp {
+                                ellipsis: "maxirconst"
+                              }
+                              binop {
+                                mod: 0
+                              }
+                              rightexp {
+                                nil: 0
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  stat {
+  }
+}
