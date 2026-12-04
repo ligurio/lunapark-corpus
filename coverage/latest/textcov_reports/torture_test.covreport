@@ -643,12 +643,12 @@ lj_alloc_f:
  1714|  7.61M|    return lj_alloc_free(msp, ptr);
  1715|  7.61M|  } else if (ptr == NULL) {
   ------------------
-  |  Branch (1715:14): [True: 7.15M, False: 4.35k]
+  |  Branch (1715:14): [True: 7.15M, False: 4.38k]
   ------------------
  1716|  7.15M|    return lj_alloc_malloc(msp, nsize);
  1717|  7.15M|  } else {
- 1718|  4.35k|    return lj_alloc_realloc(msp, ptr, nsize);
- 1719|  4.35k|  }
+ 1718|  4.38k|    return lj_alloc_realloc(msp, ptr, nsize);
+ 1719|  4.38k|  }
  1720|  14.7M|}
 lj_alloc.c:mmap_probe:
   334|  92.3k|{
@@ -1119,78 +1119,78 @@ lj_alloc.c:lj_alloc_free:
   |  |  |  |  ------------------
   |  |  |  |  |  |  675|  2.83M|#define NSMALLBINS		(32U)
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (758:22): [True: 1.87M, False: 952k]
+  |  |  |  |  |  Branch (758:22): [True: 1.88M, False: 952k]
   |  |  |  |  ------------------
   |  |  ------------------
   |  |                 if (is_small(S)) { unlink_small_chunk(M, P, S)\
   |  |  ------------------
-  |  |  |  |  844|  1.87M|#define unlink_small_chunk(M, P, S) {\
-  |  |  |  |  845|  1.87M|  mchunkptr F = P->fd;\
-  |  |  |  |  846|  1.87M|  mchunkptr B = P->bk;\
-  |  |  |  |  847|  1.87M|  bindex_t I = small_index(S);\
+  |  |  |  |  844|  1.88M|#define unlink_small_chunk(M, P, S) {\
+  |  |  |  |  845|  1.88M|  mchunkptr F = P->fd;\
+  |  |  |  |  846|  1.88M|  mchunkptr B = P->bk;\
+  |  |  |  |  847|  1.88M|  bindex_t I = small_index(S);\
   |  |  |  |  ------------------
-  |  |  |  |  |  |  759|  1.87M|#define small_index(s)		((s)  >> SMALLBIN_SHIFT)
+  |  |  |  |  |  |  759|  1.88M|#define small_index(s)		((s)  >> SMALLBIN_SHIFT)
   |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |  |  |  677|  1.87M|#define SMALLBIN_SHIFT		(3U)
+  |  |  |  |  |  |  |  |  677|  1.88M|#define SMALLBIN_SHIFT		(3U)
   |  |  |  |  |  |  ------------------
   |  |  |  |  ------------------
-  |  |  |  |  848|  1.87M|  if (F == B) {\
+  |  |  |  |  848|  1.88M|  if (F == B) {\
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (848:7): [True: 894k, False: 984k]
+  |  |  |  |  |  Branch (848:7): [True: 896k, False: 984k]
   |  |  |  |  ------------------
-  |  |  |  |  849|   894k|    clear_smallmap(M, I);\
+  |  |  |  |  849|   896k|    clear_smallmap(M, I);\
   |  |  |  |  ------------------
-  |  |  |  |  |  |  802|   894k|#define clear_smallmap(M,i)	((M)->smallmap &= ~idx2bit(i))
+  |  |  |  |  |  |  802|   896k|#define clear_smallmap(M,i)	((M)->smallmap &= ~idx2bit(i))
   |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |  |  |  798|   894k|#define idx2bit(i)		((binmap_t)(1) << (i))
+  |  |  |  |  |  |  |  |  798|   896k|#define idx2bit(i)		((binmap_t)(1) << (i))
   |  |  |  |  |  |  ------------------
   |  |  |  |  ------------------
   |  |  |  |  850|   984k|  } else {\
   |  |  |  |  851|   984k|    F->bk = B;\
   |  |  |  |  852|   984k|    B->fd = F;\
   |  |  |  |  853|   984k|  }\
-  |  |  |  |  854|  1.87M|}
+  |  |  |  |  854|  1.88M|}
   |  |  ------------------
-  |  |  975|  1.87M|  } else { tchunkptr TP = (tchunkptr)(P); unlink_large_chunk(M, TP); }
+  |  |  975|  1.88M|  } else { tchunkptr TP = (tchunkptr)(P); unlink_large_chunk(M, TP); }
   |  |  ------------------
   |  |  |  |  921|   952k|#define unlink_large_chunk(M, X) {\
   |  |  |  |  922|   952k|  tchunkptr XP = X->parent;\
   |  |  |  |  923|   952k|  tchunkptr R;\
   |  |  |  |  924|   952k|  if (X->bk != X) {\
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (924:7): [True: 17.8k, False: 934k]
+  |  |  |  |  |  Branch (924:7): [True: 17.7k, False: 934k]
   |  |  |  |  ------------------
-  |  |  |  |  925|  17.8k|    tchunkptr F = X->fd;\
-  |  |  |  |  926|  17.8k|    R = X->bk;\
-  |  |  |  |  927|  17.8k|    F->bk = R;\
-  |  |  |  |  928|  17.8k|    R->fd = F;\
+  |  |  |  |  925|  17.7k|    tchunkptr F = X->fd;\
+  |  |  |  |  926|  17.7k|    R = X->bk;\
+  |  |  |  |  927|  17.7k|    F->bk = R;\
+  |  |  |  |  928|  17.7k|    R->fd = F;\
   |  |  |  |  929|   934k|  } else {\
   |  |  |  |  930|   934k|    tchunkptr *RP;\
   |  |  |  |  931|   934k|    if (((R = *(RP = &(X->child[1]))) != 0) ||\
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (931:9): [True: 73.0k, False: 861k]
+  |  |  |  |  |  Branch (931:9): [True: 73.1k, False: 861k]
   |  |  |  |  ------------------
   |  |  |  |  932|   934k|	((R = *(RP = &(X->child[0]))) != 0)) {\
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (932:2): [True: 42.9k, False: 818k]
+  |  |  |  |  |  Branch (932:2): [True: 43.2k, False: 818k]
   |  |  |  |  ------------------
   |  |  |  |  933|   116k|      tchunkptr *CP;\
   |  |  |  |  934|   121k|      while ((*(CP = &(R->child[1])) != 0) ||\
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (934:14): [True: 2.86k, False: 118k]
+  |  |  |  |  |  Branch (934:14): [True: 2.79k, False: 118k]
   |  |  |  |  ------------------
   |  |  |  |  935|   121k|	     (*(CP = &(R->child[0])) != 0)) {\
   |  |  |  |  ------------------
   |  |  |  |  |  Branch (935:7): [True: 2.37k, False: 116k]
   |  |  |  |  ------------------
-  |  |  |  |  936|  5.23k|	R = *(RP = CP);\
-  |  |  |  |  937|  5.23k|      }\
+  |  |  |  |  936|  5.17k|	R = *(RP = CP);\
+  |  |  |  |  937|  5.17k|      }\
   |  |  |  |  938|   116k|      *RP = 0;\
   |  |  |  |  939|   116k|    }\
   |  |  |  |  940|   934k|  }\
   |  |  |  |  941|   952k|  if (XP != 0) {\
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (941:7): [True: 942k, False: 9.78k]
+  |  |  |  |  |  Branch (941:7): [True: 942k, False: 9.79k]
   |  |  |  |  ------------------
   |  |  |  |  942|   942k|    tbinptr *H = treebin_at(M, X->index);\
   |  |  |  |  ------------------
@@ -1198,11 +1198,11 @@ lj_alloc.c:lj_alloc_free:
   |  |  |  |  ------------------
   |  |  |  |  943|   942k|    if (X == *H) {\
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (943:9): [True: 757k, False: 185k]
+  |  |  |  |  |  Branch (943:9): [True: 757k, False: 184k]
   |  |  |  |  ------------------
   |  |  |  |  944|   757k|      if ((*H = R) == 0) \
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (944:11): [True: 639k, False: 117k]
+  |  |  |  |  |  Branch (944:11): [True: 639k, False: 118k]
   |  |  |  |  ------------------
   |  |  |  |  945|   757k|	clear_treemap(M, X->index);\
   |  |  |  |  ------------------
@@ -1212,14 +1212,14 @@ lj_alloc.c:lj_alloc_free:
   |  |  |  |  |  |  ------------------
   |  |  |  |  ------------------
   |  |  |  |  946|   757k|    } else {\
-  |  |  |  |  947|   185k|      if (XP->child[0] == X) \
+  |  |  |  |  947|   184k|      if (XP->child[0] == X) \
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (947:11): [True: 87.4k, False: 97.6k]
+  |  |  |  |  |  Branch (947:11): [True: 87.2k, False: 97.3k]
   |  |  |  |  ------------------
-  |  |  |  |  948|   185k|	XP->child[0] = R;\
-  |  |  |  |  949|   185k|      else \
-  |  |  |  |  950|   185k|	XP->child[1] = R;\
-  |  |  |  |  951|   185k|    }\
+  |  |  |  |  948|   184k|	XP->child[0] = R;\
+  |  |  |  |  949|   184k|      else \
+  |  |  |  |  950|   184k|	XP->child[1] = R;\
+  |  |  |  |  951|   184k|    }\
   |  |  |  |  952|   942k|    if (R != 0) {\
   |  |  |  |  ------------------
   |  |  |  |  |  Branch (952:9): [True: 124k, False: 818k]
@@ -1228,18 +1228,18 @@ lj_alloc.c:lj_alloc_free:
   |  |  |  |  954|   124k|      R->parent = XP;\
   |  |  |  |  955|   124k|      if ((C0 = X->child[0]) != 0) {\
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (955:11): [True: 8.09k, False: 116k]
+  |  |  |  |  |  Branch (955:11): [True: 8.18k, False: 116k]
   |  |  |  |  ------------------
-  |  |  |  |  956|  8.09k|	R->child[0] = C0;\
-  |  |  |  |  957|  8.09k|	C0->parent = R;\
-  |  |  |  |  958|  8.09k|      }\
+  |  |  |  |  956|  8.18k|	R->child[0] = C0;\
+  |  |  |  |  957|  8.18k|	C0->parent = R;\
+  |  |  |  |  958|  8.18k|      }\
   |  |  |  |  959|   124k|      if ((C1 = X->child[1]) != 0) {\
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (959:11): [True: 4.91k, False: 119k]
+  |  |  |  |  |  Branch (959:11): [True: 4.82k, False: 119k]
   |  |  |  |  ------------------
-  |  |  |  |  960|  4.91k|	R->child[1] = C1;\
-  |  |  |  |  961|  4.91k|	C1->parent = R;\
-  |  |  |  |  962|  4.91k|      }\
+  |  |  |  |  960|  4.82k|	R->child[1] = C1;\
+  |  |  |  |  961|  4.82k|	C1->parent = R;\
+  |  |  |  |  962|  4.82k|      }\
   |  |  |  |  963|   124k|    }\
   |  |  |  |  964|   942k|  }\
   |  |  |  |  965|   952k|}
@@ -1445,39 +1445,39 @@ lj_alloc.c:lj_alloc_free:
   |  |  |  |  923|  1.03M|  tchunkptr R;\
   |  |  |  |  924|  1.03M|  if (X->bk != X) {\
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (924:7): [True: 15.7k, False: 1.01M]
+  |  |  |  |  |  Branch (924:7): [True: 15.9k, False: 1.01M]
   |  |  |  |  ------------------
-  |  |  |  |  925|  15.7k|    tchunkptr F = X->fd;\
-  |  |  |  |  926|  15.7k|    R = X->bk;\
-  |  |  |  |  927|  15.7k|    F->bk = R;\
-  |  |  |  |  928|  15.7k|    R->fd = F;\
+  |  |  |  |  925|  15.9k|    tchunkptr F = X->fd;\
+  |  |  |  |  926|  15.9k|    R = X->bk;\
+  |  |  |  |  927|  15.9k|    F->bk = R;\
+  |  |  |  |  928|  15.9k|    R->fd = F;\
   |  |  |  |  929|  1.01M|  } else {\
   |  |  |  |  930|  1.01M|    tchunkptr *RP;\
   |  |  |  |  931|  1.01M|    if (((R = *(RP = &(X->child[1]))) != 0) ||\
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (931:9): [True: 57.8k, False: 956k]
+  |  |  |  |  |  Branch (931:9): [True: 58.2k, False: 958k]
   |  |  |  |  ------------------
   |  |  |  |  932|  1.01M|	((R = *(RP = &(X->child[0]))) != 0)) {\
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (932:2): [True: 32.3k, False: 924k]
+  |  |  |  |  |  Branch (932:2): [True: 32.1k, False: 926k]
   |  |  |  |  ------------------
-  |  |  |  |  933|  90.2k|      tchunkptr *CP;\
-  |  |  |  |  934|  93.2k|      while ((*(CP = &(R->child[1])) != 0) ||\
+  |  |  |  |  933|  90.4k|      tchunkptr *CP;\
+  |  |  |  |  934|  93.5k|      while ((*(CP = &(R->child[1])) != 0) ||\
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (934:14): [True: 1.51k, False: 91.7k]
+  |  |  |  |  |  Branch (934:14): [True: 1.52k, False: 92.0k]
   |  |  |  |  ------------------
-  |  |  |  |  935|  93.2k|	     (*(CP = &(R->child[0])) != 0)) {\
+  |  |  |  |  935|  93.5k|	     (*(CP = &(R->child[0])) != 0)) {\
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (935:7): [True: 1.55k, False: 90.2k]
+  |  |  |  |  |  Branch (935:7): [True: 1.58k, False: 90.4k]
   |  |  |  |  ------------------
-  |  |  |  |  936|  3.06k|	R = *(RP = CP);\
-  |  |  |  |  937|  3.06k|      }\
-  |  |  |  |  938|  90.2k|      *RP = 0;\
-  |  |  |  |  939|  90.2k|    }\
+  |  |  |  |  936|  3.11k|	R = *(RP = CP);\
+  |  |  |  |  937|  3.11k|      }\
+  |  |  |  |  938|  90.4k|      *RP = 0;\
+  |  |  |  |  939|  90.4k|    }\
   |  |  |  |  940|  1.01M|  }\
   |  |  |  |  941|  1.03M|  if (XP != 0) {\
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (941:7): [True: 1.02M, False: 9.58k]
+  |  |  |  |  |  Branch (941:7): [True: 1.02M, False: 9.80k]
   |  |  |  |  ------------------
   |  |  |  |  942|  1.02M|    tbinptr *H = treebin_at(M, X->index);\
   |  |  |  |  ------------------
@@ -1485,23 +1485,23 @@ lj_alloc.c:lj_alloc_free:
   |  |  |  |  ------------------
   |  |  |  |  943|  1.02M|    if (X == *H) {\
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (943:9): [True: 782k, False: 238k]
+  |  |  |  |  |  Branch (943:9): [True: 784k, False: 238k]
   |  |  |  |  ------------------
-  |  |  |  |  944|   782k|      if ((*H = R) == 0) \
+  |  |  |  |  944|   784k|      if ((*H = R) == 0) \
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (944:11): [True: 690k, False: 92.3k]
+  |  |  |  |  |  Branch (944:11): [True: 691k, False: 92.6k]
   |  |  |  |  ------------------
-  |  |  |  |  945|   782k|	clear_treemap(M, X->index);\
+  |  |  |  |  945|   784k|	clear_treemap(M, X->index);\
   |  |  |  |  ------------------
-  |  |  |  |  |  |  806|   690k|#define clear_treemap(M,i)	((M)->treemap  &= ~idx2bit(i))
+  |  |  |  |  |  |  806|   691k|#define clear_treemap(M,i)	((M)->treemap  &= ~idx2bit(i))
   |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |  |  |  798|   690k|#define idx2bit(i)		((binmap_t)(1) << (i))
+  |  |  |  |  |  |  |  |  798|   691k|#define idx2bit(i)		((binmap_t)(1) << (i))
   |  |  |  |  |  |  ------------------
   |  |  |  |  ------------------
-  |  |  |  |  946|   782k|    } else {\
+  |  |  |  |  946|   784k|    } else {\
   |  |  |  |  947|   238k|      if (XP->child[0] == X) \
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (947:11): [True: 158k, False: 79.2k]
+  |  |  |  |  |  Branch (947:11): [True: 159k, False: 79.5k]
   |  |  |  |  ------------------
   |  |  |  |  948|   238k|	XP->child[0] = R;\
   |  |  |  |  949|   238k|      else \
@@ -1509,25 +1509,25 @@ lj_alloc.c:lj_alloc_free:
   |  |  |  |  951|   238k|    }\
   |  |  |  |  952|  1.02M|    if (R != 0) {\
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (952:9): [True: 96.3k, False: 924k]
+  |  |  |  |  |  Branch (952:9): [True: 96.6k, False: 926k]
   |  |  |  |  ------------------
-  |  |  |  |  953|  96.3k|      tchunkptr C0, C1;\
-  |  |  |  |  954|  96.3k|      R->parent = XP;\
-  |  |  |  |  955|  96.3k|      if ((C0 = X->child[0]) != 0) {\
+  |  |  |  |  953|  96.6k|      tchunkptr C0, C1;\
+  |  |  |  |  954|  96.6k|      R->parent = XP;\
+  |  |  |  |  955|  96.6k|      if ((C0 = X->child[0]) != 0) {\
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (955:11): [True: 5.59k, False: 90.7k]
+  |  |  |  |  |  Branch (955:11): [True: 5.62k, False: 91.0k]
   |  |  |  |  ------------------
-  |  |  |  |  956|  5.59k|	R->child[0] = C0;\
-  |  |  |  |  957|  5.59k|	C0->parent = R;\
-  |  |  |  |  958|  5.59k|      }\
-  |  |  |  |  959|  96.3k|      if ((C1 = X->child[1]) != 0) {\
+  |  |  |  |  956|  5.62k|	R->child[0] = C0;\
+  |  |  |  |  957|  5.62k|	C0->parent = R;\
+  |  |  |  |  958|  5.62k|      }\
+  |  |  |  |  959|  96.6k|      if ((C1 = X->child[1]) != 0) {\
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (959:11): [True: 3.03k, False: 93.3k]
+  |  |  |  |  |  Branch (959:11): [True: 3.07k, False: 93.5k]
   |  |  |  |  ------------------
-  |  |  |  |  960|  3.03k|	R->child[1] = C1;\
-  |  |  |  |  961|  3.03k|	C1->parent = R;\
-  |  |  |  |  962|  3.03k|      }\
-  |  |  |  |  963|  96.3k|    }\
+  |  |  |  |  960|  3.07k|	R->child[1] = C1;\
+  |  |  |  |  961|  3.07k|	C1->parent = R;\
+  |  |  |  |  962|  3.07k|      }\
+  |  |  |  |  963|  96.6k|    }\
   |  |  |  |  964|  1.02M|  }\
   |  |  |  |  965|  1.03M|}
   |  |  ------------------
@@ -1689,7 +1689,7 @@ lj_alloc.c:lj_alloc_free:
   |  |  |  |  |  |  798|  1.98M|#define idx2bit(i)		((binmap_t)(1) << (i))
   |  |  |  |  ------------------
   |  |  ------------------
-  |  |  |  Branch (889:7): [True: 1.33M, False: 652k]
+  |  |  |  Branch (889:7): [True: 1.33M, False: 653k]
   |  |  ------------------
   |  |  890|  1.33M|    mark_treemap(M, I);\
   |  |  ------------------
@@ -1702,45 +1702,45 @@ lj_alloc.c:lj_alloc_free:
   |  |  892|  1.33M|    X->parent = (tchunkptr)H;\
   |  |  893|  1.33M|    X->fd = X->bk = X;\
   |  |  894|  1.33M|  } else {\
-  |  |  895|   652k|    tchunkptr T = *H;\
-  |  |  896|   652k|    size_t K = S << leftshift_for_tree_index(I);\
+  |  |  895|   653k|    tchunkptr T = *H;\
+  |  |  896|   653k|    size_t K = S << leftshift_for_tree_index(I);\
   |  |  ------------------
-  |  |  |  |  787|   652k|   ((i == NTREEBINS-1)? 0 : \
+  |  |  |  |  787|   653k|   ((i == NTREEBINS-1)? 0 : \
   |  |  |  |  ------------------
-  |  |  |  |  |  |  676|   652k|#define NTREEBINS		(32U)
+  |  |  |  |  |  |  676|   653k|#define NTREEBINS		(32U)
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (787:5): [True: 0, False: 652k]
+  |  |  |  |  |  Branch (787:5): [True: 0, False: 653k]
   |  |  |  |  ------------------
-  |  |  |  |  788|   652k|    ((SIZE_T_BITSIZE-SIZE_T_ONE) - (((i) >> 1) + TREEBIN_SHIFT - 2)))
+  |  |  |  |  788|   653k|    ((SIZE_T_BITSIZE-SIZE_T_ONE) - (((i) >> 1) + TREEBIN_SHIFT - 2)))
   |  |  |  |  ------------------
-  |  |  |  |  |  |   50|   652k|#define SIZE_T_BITSIZE		(sizeof(size_t) << 3)
+  |  |  |  |  |  |   50|   653k|#define SIZE_T_BITSIZE		(sizeof(size_t) << 3)
   |  |  |  |  ------------------
   |  |  |  |                   ((SIZE_T_BITSIZE-SIZE_T_ONE) - (((i) >> 1) + TREEBIN_SHIFT - 2)))
   |  |  |  |  ------------------
-  |  |  |  |  |  |   55|   652k|#define SIZE_T_ONE		((size_t)1)
+  |  |  |  |  |  |   55|   653k|#define SIZE_T_ONE		((size_t)1)
   |  |  |  |  ------------------
   |  |  |  |                   ((SIZE_T_BITSIZE-SIZE_T_ONE) - (((i) >> 1) + TREEBIN_SHIFT - 2)))
   |  |  |  |  ------------------
-  |  |  |  |  |  |  679|   652k|#define TREEBIN_SHIFT		(8U)
+  |  |  |  |  |  |  679|   653k|#define TREEBIN_SHIFT		(8U)
   |  |  |  |  ------------------
   |  |  ------------------
-  |  |  897|   683k|    for (;;) {\
-  |  |  898|   683k|      if (chunksize(T) != S) {\
+  |  |  897|   684k|    for (;;) {\
+  |  |  898|   684k|      if (chunksize(T) != S) {\
   |  |  ------------------
-  |  |  |  |  605|   683k|#define chunksize(p)		((p)->head & ~(INUSE_BITS))
+  |  |  |  |  605|   684k|#define chunksize(p)		((p)->head & ~(INUSE_BITS))
   |  |  |  |  ------------------
-  |  |  |  |  |  |  597|   683k|#define INUSE_BITS		(PINUSE_BIT|CINUSE_BIT)
+  |  |  |  |  |  |  597|   684k|#define INUSE_BITS		(PINUSE_BIT|CINUSE_BIT)
   |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |  |  |  595|   683k|#define PINUSE_BIT		(SIZE_T_ONE)
+  |  |  |  |  |  |  |  |  595|   684k|#define PINUSE_BIT		(SIZE_T_ONE)
   |  |  |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |  |  |  |  |   55|   683k|#define SIZE_T_ONE		((size_t)1)
+  |  |  |  |  |  |  |  |  |  |   55|   684k|#define SIZE_T_ONE		((size_t)1)
   |  |  |  |  |  |  |  |  ------------------
   |  |  |  |  |  |  ------------------
   |  |  |  |  |  |               #define INUSE_BITS		(PINUSE_BIT|CINUSE_BIT)
   |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |  |  |  596|   683k|#define CINUSE_BIT		(SIZE_T_TWO)
+  |  |  |  |  |  |  |  |  596|   684k|#define CINUSE_BIT		(SIZE_T_TWO)
   |  |  |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |  |  |  |  |   56|   683k|#define SIZE_T_TWO		((size_t)2)
+  |  |  |  |  |  |  |  |  |  |   56|   684k|#define SIZE_T_TWO		((size_t)2)
   |  |  |  |  |  |  |  |  ------------------
   |  |  |  |  |  |  ------------------
   |  |  |  |  ------------------
@@ -1758,15 +1758,15 @@ lj_alloc.c:lj_alloc_free:
   |  |  900|   650k|	K <<= 1;\
   |  |  901|   650k|	if (*C != 0) {\
   |  |  ------------------
-  |  |  |  Branch (901:6): [True: 30.8k, False: 619k]
+  |  |  |  Branch (901:6): [True: 30.8k, False: 620k]
   |  |  ------------------
   |  |  902|  30.8k|	  T = *C;\
-  |  |  903|   619k|	} else {\
-  |  |  904|   619k|	  *C = X;\
-  |  |  905|   619k|	  X->parent = T;\
-  |  |  906|   619k|	  X->fd = X->bk = X;\
-  |  |  907|   619k|	  break;\
-  |  |  908|   619k|	}\
+  |  |  903|   620k|	} else {\
+  |  |  904|   620k|	  *C = X;\
+  |  |  905|   620k|	  X->parent = T;\
+  |  |  906|   620k|	  X->fd = X->bk = X;\
+  |  |  907|   620k|	  break;\
+  |  |  908|   620k|	}\
   |  |  909|   650k|      } else {\
   |  |  910|  33.6k|	tchunkptr F = T->fd;\
   |  |  911|  33.6k|	T->fd = F->bk = X;\
@@ -1775,8 +1775,8 @@ lj_alloc.c:lj_alloc_free:
   |  |  914|  33.6k|	X->parent = 0;\
   |  |  915|  33.6k|	break;\
   |  |  916|  33.6k|      }\
-  |  |  917|   683k|    }\
-  |  |  918|   652k|  }\
+  |  |  917|   684k|    }\
+  |  |  918|   653k|  }\
   |  |  919|  1.98M|}
   ------------------
  1633|  1.98M|      if (--fm->release_checks == 0)
@@ -2509,7 +2509,7 @@ lj_alloc.c:lj_alloc_malloc:
  1556|  7.15M|#endif
  1557|  7.15M|}
 lj_alloc.c:lj_alloc_realloc:
- 1642|  4.35k|{
+ 1642|  4.38k|{
  1643|       |#if LUAJIT_USE_ASAN
  1644|       |  if (nsize >= MAX_REQUEST)
  1645|       |    return NULL;
@@ -2528,121 +2528,121 @@ lj_alloc.c:lj_alloc_realloc:
  1658|       |  ASAN_POISON_MEMORY_REGION(ptr - REDZONE_SIZE, poison_size);
  1659|       |  return newmem;
  1660|       |#else
- 1661|  4.35k|  if (nsize >= MAX_REQUEST) {
+ 1661|  4.38k|  if (nsize >= MAX_REQUEST) {
   ------------------
-  |  |  582|  4.35k|#define MAX_REQUEST		((~MIN_CHUNK_SIZE+1) << 2)
+  |  |  582|  4.38k|#define MAX_REQUEST		((~MIN_CHUNK_SIZE+1) << 2)
   |  |  ------------------
-  |  |  |  |  567|  4.35k|  ((MCHUNK_SIZE + CHUNK_ALIGN_MASK) & ~CHUNK_ALIGN_MASK)
+  |  |  |  |  567|  4.38k|  ((MCHUNK_SIZE + CHUNK_ALIGN_MASK) & ~CHUNK_ALIGN_MASK)
   |  |  |  |  ------------------
-  |  |  |  |  |  |  556|  4.35k|#define MCHUNK_SIZE		(sizeof(mchunk))
+  |  |  |  |  |  |  556|  4.38k|#define MCHUNK_SIZE		(sizeof(mchunk))
   |  |  |  |  ------------------
   |  |  |  |                 ((MCHUNK_SIZE + CHUNK_ALIGN_MASK) & ~CHUNK_ALIGN_MASK)
   |  |  |  |  ------------------
-  |  |  |  |  |  |   62|  4.35k|#define CHUNK_ALIGN_MASK	(MALLOC_ALIGNMENT - SIZE_T_ONE)
+  |  |  |  |  |  |   62|  4.38k|#define CHUNK_ALIGN_MASK	(MALLOC_ALIGNMENT - SIZE_T_ONE)
   |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |  |  |   39|  4.35k|#define MALLOC_ALIGNMENT	((size_t)8U)
+  |  |  |  |  |  |  |  |   39|  4.38k|#define MALLOC_ALIGNMENT	((size_t)8U)
   |  |  |  |  |  |  ------------------
   |  |  |  |  |  |               #define CHUNK_ALIGN_MASK	(MALLOC_ALIGNMENT - SIZE_T_ONE)
   |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |  |  |   55|  4.35k|#define SIZE_T_ONE		((size_t)1)
+  |  |  |  |  |  |  |  |   55|  4.38k|#define SIZE_T_ONE		((size_t)1)
   |  |  |  |  |  |  ------------------
   |  |  |  |  ------------------
   |  |  |  |                 ((MCHUNK_SIZE + CHUNK_ALIGN_MASK) & ~CHUNK_ALIGN_MASK)
   |  |  |  |  ------------------
-  |  |  |  |  |  |   62|  4.35k|#define CHUNK_ALIGN_MASK	(MALLOC_ALIGNMENT - SIZE_T_ONE)
+  |  |  |  |  |  |   62|  4.38k|#define CHUNK_ALIGN_MASK	(MALLOC_ALIGNMENT - SIZE_T_ONE)
   |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |  |  |   39|  4.35k|#define MALLOC_ALIGNMENT	((size_t)8U)
+  |  |  |  |  |  |  |  |   39|  4.38k|#define MALLOC_ALIGNMENT	((size_t)8U)
   |  |  |  |  |  |  ------------------
   |  |  |  |  |  |               #define CHUNK_ALIGN_MASK	(MALLOC_ALIGNMENT - SIZE_T_ONE)
   |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |  |  |   55|  4.35k|#define SIZE_T_ONE		((size_t)1)
+  |  |  |  |  |  |  |  |   55|  4.38k|#define SIZE_T_ONE		((size_t)1)
   |  |  |  |  |  |  ------------------
   |  |  |  |  ------------------
   |  |  ------------------
   ------------------
-  |  Branch (1661:7): [True: 0, False: 4.35k]
+  |  Branch (1661:7): [True: 0, False: 4.38k]
   ------------------
  1662|      0|    return NULL;
- 1663|  4.35k|  } else {
- 1664|  4.35k|    mstate m = (mstate)msp;
- 1665|  4.35k|    mchunkptr oldp = mem2chunk(ptr);
+ 1663|  4.38k|  } else {
+ 1664|  4.38k|    mstate m = (mstate)msp;
+ 1665|  4.38k|    mchunkptr oldp = mem2chunk(ptr);
   ------------------
-  |  |  576|  4.35k|#define mem2chunk(mem)		((mchunkptr)((char *)(mem) - TWO_SIZE_T_SIZES))
+  |  |  576|  4.38k|#define mem2chunk(mem)		((mchunkptr)((char *)(mem) - TWO_SIZE_T_SIZES))
   |  |  ------------------
-  |  |  |  |   57|  4.35k|#define TWO_SIZE_T_SIZES	(SIZE_T_SIZE<<1)
+  |  |  |  |   57|  4.38k|#define TWO_SIZE_T_SIZES	(SIZE_T_SIZE<<1)
   |  |  |  |  ------------------
-  |  |  |  |  |  |   49|  4.35k|#define SIZE_T_SIZE		(sizeof(size_t))
+  |  |  |  |  |  |   49|  4.38k|#define SIZE_T_SIZE		(sizeof(size_t))
   |  |  |  |  ------------------
   |  |  ------------------
   ------------------
- 1666|  4.35k|    size_t oldsize = chunksize(oldp);
+ 1666|  4.38k|    size_t oldsize = chunksize(oldp);
   ------------------
-  |  |  605|  4.35k|#define chunksize(p)		((p)->head & ~(INUSE_BITS))
+  |  |  605|  4.38k|#define chunksize(p)		((p)->head & ~(INUSE_BITS))
   |  |  ------------------
-  |  |  |  |  597|  4.35k|#define INUSE_BITS		(PINUSE_BIT|CINUSE_BIT)
+  |  |  |  |  597|  4.38k|#define INUSE_BITS		(PINUSE_BIT|CINUSE_BIT)
   |  |  |  |  ------------------
-  |  |  |  |  |  |  595|  4.35k|#define PINUSE_BIT		(SIZE_T_ONE)
+  |  |  |  |  |  |  595|  4.38k|#define PINUSE_BIT		(SIZE_T_ONE)
   |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |  |  |   55|  4.35k|#define SIZE_T_ONE		((size_t)1)
+  |  |  |  |  |  |  |  |   55|  4.38k|#define SIZE_T_ONE		((size_t)1)
   |  |  |  |  |  |  ------------------
   |  |  |  |  ------------------
   |  |  |  |               #define INUSE_BITS		(PINUSE_BIT|CINUSE_BIT)
   |  |  |  |  ------------------
-  |  |  |  |  |  |  596|  4.35k|#define CINUSE_BIT		(SIZE_T_TWO)
+  |  |  |  |  |  |  596|  4.38k|#define CINUSE_BIT		(SIZE_T_TWO)
   |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |  |  |   56|  4.35k|#define SIZE_T_TWO		((size_t)2)
+  |  |  |  |  |  |  |  |   56|  4.38k|#define SIZE_T_TWO		((size_t)2)
   |  |  |  |  |  |  ------------------
   |  |  |  |  ------------------
   |  |  ------------------
   ------------------
- 1667|  4.35k|    mchunkptr next = chunk_plus_offset(oldp, oldsize);
+ 1667|  4.38k|    mchunkptr next = chunk_plus_offset(oldp, oldsize);
   ------------------
-  |  |  611|  4.35k|#define chunk_plus_offset(p, s)		((mchunkptr)(((char *)(p)) + (s)))
+  |  |  611|  4.38k|#define chunk_plus_offset(p, s)		((mchunkptr)(((char *)(p)) + (s)))
   ------------------
- 1668|  4.35k|    mchunkptr newp = 0;
- 1669|  4.35k|    size_t nb = request2size(nsize);
+ 1668|  4.38k|    mchunkptr newp = 0;
+ 1669|  4.38k|    size_t nb = request2size(nsize);
   ------------------
-  |  |  591|  4.35k|  (((req) < MIN_REQUEST)? MIN_CHUNK_SIZE : pad_request(req))
+  |  |  591|  4.38k|  (((req) < MIN_REQUEST)? MIN_CHUNK_SIZE : pad_request(req))
   |  |  ------------------
-  |  |  |  |  583|  4.35k|#define MIN_REQUEST		(MIN_CHUNK_SIZE - CHUNK_OVERHEAD - SIZE_T_ONE)
+  |  |  |  |  583|  4.38k|#define MIN_REQUEST		(MIN_CHUNK_SIZE - CHUNK_OVERHEAD - SIZE_T_ONE)
   |  |  |  |  ------------------
-  |  |  |  |  |  |  567|  4.35k|  ((MCHUNK_SIZE + CHUNK_ALIGN_MASK) & ~CHUNK_ALIGN_MASK)
+  |  |  |  |  |  |  567|  4.38k|  ((MCHUNK_SIZE + CHUNK_ALIGN_MASK) & ~CHUNK_ALIGN_MASK)
   |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |  |  |  556|  4.35k|#define MCHUNK_SIZE		(sizeof(mchunk))
-  |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |                 ((MCHUNK_SIZE + CHUNK_ALIGN_MASK) & ~CHUNK_ALIGN_MASK)
-  |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |  |  |   62|  4.35k|#define CHUNK_ALIGN_MASK	(MALLOC_ALIGNMENT - SIZE_T_ONE)
-  |  |  |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |  |  |  |  |   39|  4.35k|#define MALLOC_ALIGNMENT	((size_t)8U)
-  |  |  |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |  |  |               #define CHUNK_ALIGN_MASK	(MALLOC_ALIGNMENT - SIZE_T_ONE)
-  |  |  |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |  |  |  |  |   55|  4.35k|#define SIZE_T_ONE		((size_t)1)
-  |  |  |  |  |  |  |  |  ------------------
+  |  |  |  |  |  |  |  |  556|  4.38k|#define MCHUNK_SIZE		(sizeof(mchunk))
   |  |  |  |  |  |  ------------------
   |  |  |  |  |  |                 ((MCHUNK_SIZE + CHUNK_ALIGN_MASK) & ~CHUNK_ALIGN_MASK)
   |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |  |  |   62|  4.35k|#define CHUNK_ALIGN_MASK	(MALLOC_ALIGNMENT - SIZE_T_ONE)
+  |  |  |  |  |  |  |  |   62|  4.38k|#define CHUNK_ALIGN_MASK	(MALLOC_ALIGNMENT - SIZE_T_ONE)
   |  |  |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |  |  |  |  |   39|  4.35k|#define MALLOC_ALIGNMENT	((size_t)8U)
+  |  |  |  |  |  |  |  |  |  |   39|  4.38k|#define MALLOC_ALIGNMENT	((size_t)8U)
   |  |  |  |  |  |  |  |  ------------------
   |  |  |  |  |  |  |  |               #define CHUNK_ALIGN_MASK	(MALLOC_ALIGNMENT - SIZE_T_ONE)
   |  |  |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |  |  |  |  |   55|  4.35k|#define SIZE_T_ONE		((size_t)1)
+  |  |  |  |  |  |  |  |  |  |   55|  4.38k|#define SIZE_T_ONE		((size_t)1)
+  |  |  |  |  |  |  |  |  ------------------
+  |  |  |  |  |  |  ------------------
+  |  |  |  |  |  |                 ((MCHUNK_SIZE + CHUNK_ALIGN_MASK) & ~CHUNK_ALIGN_MASK)
+  |  |  |  |  |  |  ------------------
+  |  |  |  |  |  |  |  |   62|  4.38k|#define CHUNK_ALIGN_MASK	(MALLOC_ALIGNMENT - SIZE_T_ONE)
+  |  |  |  |  |  |  |  |  ------------------
+  |  |  |  |  |  |  |  |  |  |   39|  4.38k|#define MALLOC_ALIGNMENT	((size_t)8U)
+  |  |  |  |  |  |  |  |  ------------------
+  |  |  |  |  |  |  |  |               #define CHUNK_ALIGN_MASK	(MALLOC_ALIGNMENT - SIZE_T_ONE)
+  |  |  |  |  |  |  |  |  ------------------
+  |  |  |  |  |  |  |  |  |  |   55|  4.38k|#define SIZE_T_ONE		((size_t)1)
   |  |  |  |  |  |  |  |  ------------------
   |  |  |  |  |  |  ------------------
   |  |  |  |  ------------------
   |  |  |  |               #define MIN_REQUEST		(MIN_CHUNK_SIZE - CHUNK_OVERHEAD - SIZE_T_ONE)
   |  |  |  |  ------------------
-  |  |  |  |  |  |  558|  4.35k|#define CHUNK_OVERHEAD		(SIZE_T_SIZE)
+  |  |  |  |  |  |  558|  4.38k|#define CHUNK_OVERHEAD		(SIZE_T_SIZE)
   |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |  |  |   49|  4.35k|#define SIZE_T_SIZE		(sizeof(size_t))
+  |  |  |  |  |  |  |  |   49|  4.38k|#define SIZE_T_SIZE		(sizeof(size_t))
   |  |  |  |  |  |  ------------------
   |  |  |  |  ------------------
   |  |  |  |               #define MIN_REQUEST		(MIN_CHUNK_SIZE - CHUNK_OVERHEAD - SIZE_T_ONE)
   |  |  |  |  ------------------
-  |  |  |  |  |  |   55|  4.35k|#define SIZE_T_ONE		((size_t)1)
+  |  |  |  |  |  |   55|  4.38k|#define SIZE_T_ONE		((size_t)1)
   |  |  |  |  ------------------
   |  |  ------------------
   |  |                 (((req) < MIN_REQUEST)? MIN_CHUNK_SIZE : pad_request(req))
@@ -2676,48 +2676,48 @@ lj_alloc.c:lj_alloc_realloc:
   |  |  ------------------
   |  |                 (((req) < MIN_REQUEST)? MIN_CHUNK_SIZE : pad_request(req))
   |  |  ------------------
-  |  |  |  |  587|  4.35k|   (((req) + CHUNK_OVERHEAD + CHUNK_ALIGN_MASK) & ~CHUNK_ALIGN_MASK)
+  |  |  |  |  587|  4.38k|   (((req) + CHUNK_OVERHEAD + CHUNK_ALIGN_MASK) & ~CHUNK_ALIGN_MASK)
   |  |  |  |  ------------------
-  |  |  |  |  |  |  558|  4.35k|#define CHUNK_OVERHEAD		(SIZE_T_SIZE)
+  |  |  |  |  |  |  558|  4.38k|#define CHUNK_OVERHEAD		(SIZE_T_SIZE)
   |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |  |  |   49|  4.35k|#define SIZE_T_SIZE		(sizeof(size_t))
-  |  |  |  |  |  |  ------------------
-  |  |  |  |  ------------------
-  |  |  |  |                  (((req) + CHUNK_OVERHEAD + CHUNK_ALIGN_MASK) & ~CHUNK_ALIGN_MASK)
-  |  |  |  |  ------------------
-  |  |  |  |  |  |   62|  4.35k|#define CHUNK_ALIGN_MASK	(MALLOC_ALIGNMENT - SIZE_T_ONE)
-  |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |  |  |   39|  4.35k|#define MALLOC_ALIGNMENT	((size_t)8U)
-  |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |               #define CHUNK_ALIGN_MASK	(MALLOC_ALIGNMENT - SIZE_T_ONE)
-  |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |  |  |   55|  4.35k|#define SIZE_T_ONE		((size_t)1)
+  |  |  |  |  |  |  |  |   49|  4.38k|#define SIZE_T_SIZE		(sizeof(size_t))
   |  |  |  |  |  |  ------------------
   |  |  |  |  ------------------
   |  |  |  |                  (((req) + CHUNK_OVERHEAD + CHUNK_ALIGN_MASK) & ~CHUNK_ALIGN_MASK)
   |  |  |  |  ------------------
-  |  |  |  |  |  |   62|  4.35k|#define CHUNK_ALIGN_MASK	(MALLOC_ALIGNMENT - SIZE_T_ONE)
+  |  |  |  |  |  |   62|  4.38k|#define CHUNK_ALIGN_MASK	(MALLOC_ALIGNMENT - SIZE_T_ONE)
   |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |  |  |   39|  4.35k|#define MALLOC_ALIGNMENT	((size_t)8U)
+  |  |  |  |  |  |  |  |   39|  4.38k|#define MALLOC_ALIGNMENT	((size_t)8U)
   |  |  |  |  |  |  ------------------
   |  |  |  |  |  |               #define CHUNK_ALIGN_MASK	(MALLOC_ALIGNMENT - SIZE_T_ONE)
   |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |  |  |   55|  4.35k|#define SIZE_T_ONE		((size_t)1)
+  |  |  |  |  |  |  |  |   55|  4.38k|#define SIZE_T_ONE		((size_t)1)
+  |  |  |  |  |  |  ------------------
+  |  |  |  |  ------------------
+  |  |  |  |                  (((req) + CHUNK_OVERHEAD + CHUNK_ALIGN_MASK) & ~CHUNK_ALIGN_MASK)
+  |  |  |  |  ------------------
+  |  |  |  |  |  |   62|  4.38k|#define CHUNK_ALIGN_MASK	(MALLOC_ALIGNMENT - SIZE_T_ONE)
+  |  |  |  |  |  |  ------------------
+  |  |  |  |  |  |  |  |   39|  4.38k|#define MALLOC_ALIGNMENT	((size_t)8U)
+  |  |  |  |  |  |  ------------------
+  |  |  |  |  |  |               #define CHUNK_ALIGN_MASK	(MALLOC_ALIGNMENT - SIZE_T_ONE)
+  |  |  |  |  |  |  ------------------
+  |  |  |  |  |  |  |  |   55|  4.38k|#define SIZE_T_ONE		((size_t)1)
   |  |  |  |  |  |  ------------------
   |  |  |  |  ------------------
   |  |  ------------------
-  |  |  |  Branch (591:4): [True: 0, False: 4.35k]
+  |  |  |  Branch (591:4): [True: 0, False: 4.38k]
   |  |  ------------------
   ------------------
  1670|       |
  1671|       |    /* Try to either shrink or extend into top. Else malloc-copy-free */
- 1672|  4.35k|    if (is_direct(oldp)) {
+ 1672|  4.38k|    if (is_direct(oldp)) {
   ------------------
-  |  |  634|  4.35k|  (!((p)->head & PINUSE_BIT) && ((p)->prev_foot & IS_DIRECT_BIT))
+  |  |  634|  4.38k|  (!((p)->head & PINUSE_BIT) && ((p)->prev_foot & IS_DIRECT_BIT))
   |  |  ------------------
-  |  |  |  |  595|  4.35k|#define PINUSE_BIT		(SIZE_T_ONE)
+  |  |  |  |  595|  4.38k|#define PINUSE_BIT		(SIZE_T_ONE)
   |  |  |  |  ------------------
-  |  |  |  |  |  |   55|  4.35k|#define SIZE_T_ONE		((size_t)1)
+  |  |  |  |  |  |   55|  4.38k|#define SIZE_T_ONE		((size_t)1)
   |  |  |  |  ------------------
   |  |  ------------------
   |  |                 (!((p)->head & PINUSE_BIT) && ((p)->prev_foot & IS_DIRECT_BIT))
@@ -2727,14 +2727,14 @@ lj_alloc.c:lj_alloc_realloc:
   |  |  |  |  |  |   55|      0|#define SIZE_T_ONE		((size_t)1)
   |  |  |  |  ------------------
   |  |  ------------------
-  |  |  |  Branch (634:4): [True: 0, False: 4.35k]
+  |  |  |  Branch (634:4): [True: 0, False: 4.38k]
   |  |  |  Branch (634:33): [True: 0, False: 0]
   |  |  ------------------
   ------------------
  1673|      0|      newp = direct_resize(oldp, nb);  /* this may return NULL. */
- 1674|  4.35k|    } else if (oldsize >= nb) { /* already big enough */
+ 1674|  4.38k|    } else if (oldsize >= nb) { /* already big enough */
   ------------------
-  |  Branch (1674:16): [True: 0, False: 4.35k]
+  |  Branch (1674:16): [True: 0, False: 4.38k]
   ------------------
  1675|      0|      size_t rsize = oldsize - nb;
  1676|      0|      newp = oldp;
@@ -2832,69 +2832,69 @@ lj_alloc.c:lj_alloc_realloc:
   |  |  ------------------
   ------------------
  1682|      0|      }
- 1683|  4.35k|    } else if (next == m->top && oldsize + m->topsize > nb) {
+ 1683|  4.38k|    } else if (next == m->top && oldsize + m->topsize > nb) {
   ------------------
-  |  Branch (1683:16): [True: 3.19k, False: 1.16k]
-  |  Branch (1683:34): [True: 3.19k, False: 0]
+  |  Branch (1683:16): [True: 3.22k, False: 1.16k]
+  |  Branch (1683:34): [True: 3.22k, False: 0]
   ------------------
  1684|       |      /* Expand into top */
- 1685|  3.19k|      size_t newsize = oldsize + m->topsize;
- 1686|  3.19k|      size_t newtopsize = newsize - nb;
- 1687|  3.19k|      mchunkptr newtop = chunk_plus_offset(oldp, nb);
+ 1685|  3.22k|      size_t newsize = oldsize + m->topsize;
+ 1686|  3.22k|      size_t newtopsize = newsize - nb;
+ 1687|  3.22k|      mchunkptr newtop = chunk_plus_offset(oldp, nb);
   ------------------
-  |  |  611|  3.19k|#define chunk_plus_offset(p, s)		((mchunkptr)(((char *)(p)) + (s)))
+  |  |  611|  3.22k|#define chunk_plus_offset(p, s)		((mchunkptr)(((char *)(p)) + (s)))
   ------------------
- 1688|  3.19k|      set_inuse(m, oldp, nb);
+ 1688|  3.22k|      set_inuse(m, oldp, nb);
   ------------------
-  |  |  814|  3.19k|  ((p)->head = (((p)->head & PINUSE_BIT)|s|CINUSE_BIT),\
+  |  |  814|  3.22k|  ((p)->head = (((p)->head & PINUSE_BIT)|s|CINUSE_BIT),\
   |  |  ------------------
-  |  |  |  |  595|  3.19k|#define PINUSE_BIT		(SIZE_T_ONE)
+  |  |  |  |  595|  3.22k|#define PINUSE_BIT		(SIZE_T_ONE)
   |  |  |  |  ------------------
-  |  |  |  |  |  |   55|  3.19k|#define SIZE_T_ONE		((size_t)1)
+  |  |  |  |  |  |   55|  3.22k|#define SIZE_T_ONE		((size_t)1)
   |  |  |  |  ------------------
   |  |  ------------------
   |  |                 ((p)->head = (((p)->head & PINUSE_BIT)|s|CINUSE_BIT),\
   |  |  ------------------
-  |  |  |  |  596|  3.19k|#define CINUSE_BIT		(SIZE_T_TWO)
+  |  |  |  |  596|  3.22k|#define CINUSE_BIT		(SIZE_T_TWO)
   |  |  |  |  ------------------
-  |  |  |  |  |  |   56|  3.19k|#define SIZE_T_TWO		((size_t)2)
+  |  |  |  |  |  |   56|  3.22k|#define SIZE_T_TWO		((size_t)2)
   |  |  |  |  ------------------
   |  |  ------------------
-  |  |  815|  3.19k|  ((mchunkptr)(((char *)(p)) + (s)))->head |= PINUSE_BIT)
+  |  |  815|  3.22k|  ((mchunkptr)(((char *)(p)) + (s)))->head |= PINUSE_BIT)
   |  |  ------------------
-  |  |  |  |  595|  3.19k|#define PINUSE_BIT		(SIZE_T_ONE)
+  |  |  |  |  595|  3.22k|#define PINUSE_BIT		(SIZE_T_ONE)
   |  |  |  |  ------------------
-  |  |  |  |  |  |   55|  3.19k|#define SIZE_T_ONE		((size_t)1)
+  |  |  |  |  |  |   55|  3.22k|#define SIZE_T_ONE		((size_t)1)
   |  |  |  |  ------------------
   |  |  ------------------
   ------------------
- 1689|  3.19k|      newtop->head = newtopsize |PINUSE_BIT;
+ 1689|  3.22k|      newtop->head = newtopsize |PINUSE_BIT;
   ------------------
-  |  |  595|  3.19k|#define PINUSE_BIT		(SIZE_T_ONE)
+  |  |  595|  3.22k|#define PINUSE_BIT		(SIZE_T_ONE)
   |  |  ------------------
-  |  |  |  |   55|  3.19k|#define SIZE_T_ONE		((size_t)1)
+  |  |  |  |   55|  3.22k|#define SIZE_T_ONE		((size_t)1)
   |  |  ------------------
   ------------------
- 1690|  3.19k|      m->top = newtop;
- 1691|  3.19k|      m->topsize = newtopsize;
- 1692|  3.19k|      newp = oldp;
- 1693|  3.19k|    }
+ 1690|  3.22k|      m->top = newtop;
+ 1691|  3.22k|      m->topsize = newtopsize;
+ 1692|  3.22k|      newp = oldp;
+ 1693|  3.22k|    }
  1694|       |
- 1695|  4.35k|    if (newp != 0) {
+ 1695|  4.38k|    if (newp != 0) {
   ------------------
-  |  Branch (1695:9): [True: 3.19k, False: 1.16k]
+  |  Branch (1695:9): [True: 3.22k, False: 1.16k]
   ------------------
- 1696|  3.19k|      return chunk2mem(newp);
+ 1696|  3.22k|      return chunk2mem(newp);
   ------------------
-  |  |  575|  3.19k|#define chunk2mem(p)		((void *)((char *)(p) + TWO_SIZE_T_SIZES))
+  |  |  575|  3.22k|#define chunk2mem(p)		((void *)((char *)(p) + TWO_SIZE_T_SIZES))
   |  |  ------------------
-  |  |  |  |   57|  3.19k|#define TWO_SIZE_T_SIZES	(SIZE_T_SIZE<<1)
+  |  |  |  |   57|  3.22k|#define TWO_SIZE_T_SIZES	(SIZE_T_SIZE<<1)
   |  |  |  |  ------------------
-  |  |  |  |  |  |   49|  3.19k|#define SIZE_T_SIZE		(sizeof(size_t))
+  |  |  |  |  |  |   49|  3.22k|#define SIZE_T_SIZE		(sizeof(size_t))
   |  |  |  |  ------------------
   |  |  ------------------
   ------------------
- 1697|  3.19k|    } else {
+ 1697|  3.22k|    } else {
  1698|  1.16k|      void *newmem = lj_alloc_malloc(m, nsize);
  1699|  1.16k|      if (newmem != 0) {
   ------------------
@@ -2948,9 +2948,9 @@ lj_alloc.c:lj_alloc_realloc:
  1703|  1.16k|      }
  1704|  1.16k|      return newmem;
  1705|  1.16k|    }
- 1706|  4.35k|  }
- 1707|  4.35k|#endif
- 1708|  4.35k|}
+ 1706|  4.38k|  }
+ 1707|  4.38k|#endif
+ 1708|  4.38k|}
 
 lua_status:
    98|    115|{
@@ -7879,7 +7879,7 @@ lj_buf_more2:
   ------------------
    83|  11.8k|    if (LJ_UNLIKELY(sz > LJ_MAX_BUF || len + sz > LJ_MAX_BUF))
   ------------------
-  |  |  147|  23.6k|#define LJ_UNLIKELY(x)	__builtin_expect(!!(x), 0)
+  |  |  147|  23.7k|#define LJ_UNLIKELY(x)	__builtin_expect(!!(x), 0)
   |  |  ------------------
   |  |  |  Branch (147:24): [True: 0, False: 11.8k]
   |  |  |  Branch (147:44): [True: 0, False: 11.8k]
@@ -7957,11 +7957,11 @@ lj_buf.c:buf_grow:
   ------------------
   |  |   80|  8.06k|#define LJ_MIN_SBUF	32		/* Min. string buffer length. */
   ------------------
-  |  Branch (24:7): [True: 8.06k, False: 3.78k]
+  |  Branch (24:7): [True: 8.06k, False: 3.81k]
   ------------------
    25|  18.3k|  while (nsz < sz) nsz += nsz;
   ------------------
-  |  Branch (25:10): [True: 6.46k, False: 11.8k]
+  |  Branch (25:10): [True: 6.49k, False: 11.8k]
   ------------------
    26|  11.8k|  flag = sbufflag(sb);
   ------------------
@@ -8138,11 +8138,11 @@ lj_strfmt.c:lj_buf_more:
   ------------------
   |  |  147|  7.00k|#define LJ_UNLIKELY(x)	__builtin_expect(!!(x), 0)
   |  |  ------------------
-  |  |  |  Branch (147:24): [True: 1.94k, False: 5.05k]
+  |  |  |  Branch (147:24): [True: 1.97k, False: 5.02k]
   |  |  ------------------
   ------------------
-  109|  1.94k|    return lj_buf_more2(sb, sz);
-  110|  5.05k|  return sb->w;
+  109|  1.97k|    return lj_buf_more2(sb, sz);
+  110|  5.02k|  return sb->w;
   111|  7.00k|}
 lj_strfmt.c:lj_buf_putb:
   181|  2.33k|{
@@ -23943,15 +23943,15 @@ lj_str_new:
   346|   706k|	}
   347|  3.18k|	coll++;
   348|  3.18k|      }
-  349|   555k|      coll++;
-  350|   555k|      o = gcnext(o);
+  349|   554k|      coll++;
+  350|   554k|      o = gcnext(o);
   ------------------
-  |  |   90|   555k|#define gcnext(gc)	(gcref((gc)->gch.nextgc))
+  |  |   90|   554k|#define gcnext(gc)	(gcref((gc)->gch.nextgc))
   |  |  ------------------
-  |  |  |  |   67|   555k|#define gcref(r)	((GCobj *)(r).gcptr64)
+  |  |  |  |   67|   554k|#define gcref(r)	((GCobj *)(r).gcptr64)
   |  |  ------------------
   ------------------
-  351|   555k|    }
+  351|   554k|    }
   352|  5.06M|#if LUAJIT_SECURITY_STRHASH
   353|       |    /* Rehash chain if there are too many collisions. */
   354|  5.06M|    if (LJ_UNLIKELY(coll > LJ_STR_MAXCOLL) && !hashalg) {
@@ -24414,22 +24414,22 @@ lj_strfmt_putfxint:
   ------------------
   294|  2.33k|    if ((int64_t)k < 0) {
   ------------------
-  |  Branch (294:9): [True: 511, False: 1.82k]
+  |  Branch (294:9): [True: 2.33k, False: 0]
   ------------------
-  295|    511|      k = ~k+1u;
-  296|    511|      prefix = 256 + '-';
-  297|  1.82k|    } else if ((sf & STRFMT_F_PLUS)) {
+  295|  2.33k|      k = ~k+1u;
+  296|  2.33k|      prefix = 256 + '-';
+  297|  2.33k|    } else if ((sf & STRFMT_F_PLUS)) {
   ------------------
-  |  |   38|  1.82k|#define STRFMT_F_PLUS	0x0200
+  |  |   38|      0|#define STRFMT_F_PLUS	0x0200
   ------------------
-  |  Branch (297:16): [True: 0, False: 1.82k]
+  |  Branch (297:16): [True: 0, False: 0]
   ------------------
   298|      0|      prefix = 256 + '+';
-  299|  1.82k|    } else if ((sf & STRFMT_F_SPACE)) {
+  299|      0|    } else if ((sf & STRFMT_F_SPACE)) {
   ------------------
-  |  |   40|  1.82k|#define STRFMT_F_SPACE	0x0800
+  |  |   40|      0|#define STRFMT_F_SPACE	0x0800
   ------------------
-  |  Branch (299:16): [True: 0, False: 1.82k]
+  |  Branch (299:16): [True: 0, False: 0]
   ------------------
   300|      0|      prefix = 256 + ' ';
   301|      0|    }
@@ -24577,14 +24577,14 @@ lj_strfmt_putfxint:
   ------------------
   340|  2.33k|  if (prefix) {
   ------------------
-  |  Branch (340:7): [True: 511, False: 1.82k]
+  |  Branch (340:7): [True: 2.33k, False: 0]
   ------------------
-  341|    511|    if ((char)prefix >= 'X') *w++ = '0';
+  341|  2.33k|    if ((char)prefix >= 'X') *w++ = '0';
   ------------------
-  |  Branch (341:9): [True: 0, False: 511]
+  |  Branch (341:9): [True: 0, False: 2.33k]
   ------------------
-  342|    511|    *w++ = (char)prefix;
-  343|    511|  }
+  342|  2.33k|    *w++ = (char)prefix;
+  343|  2.33k|  }
   344|  2.33k|  if ((sf & (STRFMT_F_LEFT|STRFMT_F_ZERO)) == STRFMT_F_ZERO)
   ------------------
   |  |   37|  2.33k|#define STRFMT_F_LEFT	0x0100
@@ -25436,9 +25436,9 @@ lj_strfmt_num.c:lj_strfmt_wfnum:
   ------------------
   532|       |	  /* %g (and not %#g) - strip trailing zeroes. */
   533|  2.33k|	  p += (int32_t)prec & ((int32_t)prec >> 31);
-  534|  4.66k|	  while (p[-1] == '0') p--;
+  534|  2.33k|	  while (p[-1] == '0') p--;
   ------------------
-  |  Branch (534:11): [True: 2.33k, False: 2.33k]
+  |  Branch (534:11): [True: 0, False: 2.33k]
   ------------------
   535|  2.33k|	  if (p[-1] == '.') p--;
   ------------------
@@ -27671,7 +27671,7 @@ lj_tab_getinth:
   |  |  |  |   36|  1.86k|#define mref(r, t)	((t *)(void *)(r).ptr64)
   |  |  ------------------
   ------------------
-  |  Branch (387:12): [True: 2, False: 1.86k]
+  |  Branch (387:12): [True: 3, False: 1.86k]
   ------------------
   388|  1.86k|  return NULL;
   389|  1.86k|}
@@ -27692,27 +27692,27 @@ lj_tab_getstr:
   |  |  ------------------
   |  |  |  |  264|  1.10M|#define LJ_TSTR			(~4u)
   |  |  ------------------
-  |  |  |  Branch (798:20): [True: 31.2k, False: 1.06M]
+  |  |  |  Branch (798:20): [True: 31.0k, False: 1.06M]
   |  |  ------------------
   ------------------
                   if (tvisstr(&n->key) && strV(&n->key) == key)
   ------------------
-  |  |  862|  31.2k|#define strV(o)		check_exp(tvisstr(o), &gcval(o)->str)
+  |  |  862|  31.0k|#define strV(o)		check_exp(tvisstr(o), &gcval(o)->str)
   |  |  ------------------
-  |  |  |  |  369|  31.2k|#define check_exp(c, e)		(lj_assertX((c), #c), (e))
+  |  |  |  |  369|  31.0k|#define check_exp(c, e)		(lj_assertX((c), #c), (e))
   |  |  |  |  ------------------
-  |  |  |  |  |  |  368|  31.2k|#define lj_assertX(c, ...)	lj_assert_check(NULL, (c), __VA_ARGS__)
+  |  |  |  |  |  |  368|  31.0k|#define lj_assertX(c, ...)	lj_assert_check(NULL, (c), __VA_ARGS__)
   |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |  |  |  357|  31.2k|  ((c) ? (void)0 : \
+  |  |  |  |  |  |  |  |  357|  31.0k|  ((c) ? (void)0 : \
   |  |  |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |  |  |  |  Branch (357:4): [True: 31.2k, False: 0]
+  |  |  |  |  |  |  |  |  |  Branch (357:4): [True: 31.0k, False: 0]
   |  |  |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |  |  |  358|  31.2k|   (lj_assert_fail((g), __FILE__, __LINE__, __func__, __VA_ARGS__), 0))
+  |  |  |  |  |  |  |  |  358|  31.0k|   (lj_assert_fail((g), __FILE__, __LINE__, __func__, __VA_ARGS__), 0))
   |  |  |  |  |  |  ------------------
   |  |  |  |  ------------------
   |  |  ------------------
   ------------------
-  |  Branch (395:29): [True: 29.3k, False: 1.82k]
+  |  Branch (395:29): [True: 29.3k, False: 1.70k]
   ------------------
   396|  29.3k|      return &n->val;
   397|  1.10M|  } while ((n = nextnode(n)));
@@ -27722,7 +27722,7 @@ lj_tab_getstr:
   |  |  |  |   36|  1.07M|#define mref(r, t)	((t *)(void *)(r).ptr64)
   |  |  ------------------
   ------------------
-  |  Branch (397:12): [True: 0, False: 1.07M]
+  |  Branch (397:12): [True: 1, False: 1.07M]
   ------------------
   398|  1.07M|  return NULL;
   399|  1.10M|}
@@ -27927,84 +27927,84 @@ lj_tab_newkey:
   ------------------
   |  |  785|  1.49M|#define tvisnil(o)	((o)->it64 == -1)
   ------------------
-  |  Branch (439:7): [True: 2.59k, False: 744k]
+  |  Branch (439:7): [True: 2.61k, False: 744k]
   |  Branch (439:28): [True: 644, False: 743k]
   ------------------
-  440|  3.24k|    Node *nodebase = noderef(t->node);
+  440|  3.26k|    Node *nodebase = noderef(t->node);
   ------------------
-  |  |  516|  3.24k|#define noderef(r)	(mref((r), Node))
+  |  |  516|  3.26k|#define noderef(r)	(mref((r), Node))
   |  |  ------------------
-  |  |  |  |   36|  3.24k|#define mref(r, t)	((t *)(void *)(r).ptr64)
+  |  |  |  |   36|  3.26k|#define mref(r, t)	((t *)(void *)(r).ptr64)
   |  |  ------------------
   ------------------
-  441|  3.24k|    Node *collide, *freenode = getfreetop(t, nodebase);
+  441|  3.26k|    Node *collide, *freenode = getfreetop(t, nodebase);
   ------------------
-  |  |  519|  3.24k|#define getfreetop(t, n)	(noderef((t)->freetop))
+  |  |  519|  3.26k|#define getfreetop(t, n)	(noderef((t)->freetop))
   |  |  ------------------
-  |  |  |  |  516|  3.24k|#define noderef(r)	(mref((r), Node))
+  |  |  |  |  516|  3.26k|#define noderef(r)	(mref((r), Node))
   |  |  |  |  ------------------
-  |  |  |  |  |  |   36|  3.24k|#define mref(r, t)	((t *)(void *)(r).ptr64)
+  |  |  |  |  |  |   36|  3.26k|#define mref(r, t)	((t *)(void *)(r).ptr64)
   |  |  |  |  ------------------
   |  |  ------------------
   ------------------
-  442|  3.24k|    lj_assertL(freenode >= nodebase && freenode <= nodebase+t->hmask+1,
+  442|  3.26k|    lj_assertL(freenode >= nodebase && freenode <= nodebase+t->hmask+1,
   ------------------
-  |  |  367|  3.24k|#define lj_assertL(c, ...)	lj_assert_check(G(L), (c), __VA_ARGS__)
+  |  |  367|  3.26k|#define lj_assertL(c, ...)	lj_assert_check(G(L), (c), __VA_ARGS__)
   |  |  ------------------
-  |  |  |  |  357|  6.48k|  ((c) ? (void)0 : \
+  |  |  |  |  357|  6.52k|  ((c) ? (void)0 : \
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (357:5): [True: 3.24k, False: 0]
-  |  |  |  |  |  Branch (357:5): [True: 3.24k, False: 0]
+  |  |  |  |  |  Branch (357:5): [True: 3.26k, False: 0]
+  |  |  |  |  |  Branch (357:5): [True: 3.26k, False: 0]
   |  |  |  |  ------------------
-  |  |  |  |  358|  3.24k|   (lj_assert_fail((g), __FILE__, __LINE__, __func__, __VA_ARGS__), 0))
+  |  |  |  |  358|  3.26k|   (lj_assert_fail((g), __FILE__, __LINE__, __func__, __VA_ARGS__), 0))
   |  |  ------------------
   ------------------
-  443|  3.24k|	       "bad freenode");
-  444|  7.14k|    do {
-  445|  7.14k|      if (freenode == nodebase) {  /* No free node found? */
+  443|  3.26k|	       "bad freenode");
+  444|  7.17k|    do {
+  445|  7.17k|      if (freenode == nodebase) {  /* No free node found? */
   ------------------
-  |  Branch (445:11): [True: 2.28k, False: 4.86k]
+  |  Branch (445:11): [True: 2.28k, False: 4.88k]
   ------------------
   446|  2.28k|	rehashtab(L, t, key);  /* Rehash table. */
   447|  2.28k|	return lj_tab_set(L, t, key);  /* Retry key insertion. */
   448|  2.28k|      }
-  449|  7.14k|    } while (!tvisnil(&(--freenode)->key));
+  449|  7.17k|    } while (!tvisnil(&(--freenode)->key));
   ------------------
-  |  |  785|  4.86k|#define tvisnil(o)	((o)->it64 == -1)
+  |  |  785|  4.88k|#define tvisnil(o)	((o)->it64 == -1)
   ------------------
-  |  Branch (449:14): [True: 3.90k, False: 961]
+  |  Branch (449:14): [True: 3.90k, False: 981]
   ------------------
-  450|    961|    setfreetop(t, nodebase, freenode);
+  450|    981|    setfreetop(t, nodebase, freenode);
   ------------------
-  |  |  520|    961|#define setfreetop(t, n, v)	(setmref((t)->freetop, (v)))
+  |  |  520|    981|#define setfreetop(t, n, v)	(setmref((t)->freetop, (v)))
   |  |  ------------------
-  |  |  |  |   39|    961|#define setmref(r, p)	((r).ptr64 = (uint64_t)(void *)(p))
+  |  |  |  |   39|    981|#define setmref(r, p)	((r).ptr64 = (uint64_t)(void *)(p))
   |  |  ------------------
   ------------------
-  451|    961|    lj_assertL(freenode != &G(L)->nilnode, "store to fallback hash");
+  451|    981|    lj_assertL(freenode != &G(L)->nilnode, "store to fallback hash");
   ------------------
-  |  |  367|    961|#define lj_assertL(c, ...)	lj_assert_check(G(L), (c), __VA_ARGS__)
+  |  |  367|    981|#define lj_assertL(c, ...)	lj_assert_check(G(L), (c), __VA_ARGS__)
   |  |  ------------------
-  |  |  |  |  357|    961|  ((c) ? (void)0 : \
+  |  |  |  |  357|    981|  ((c) ? (void)0 : \
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (357:4): [True: 961, False: 0]
+  |  |  |  |  |  Branch (357:4): [True: 981, False: 0]
   |  |  |  |  ------------------
-  |  |  |  |  358|    961|   (lj_assert_fail((g), __FILE__, __LINE__, __func__, __VA_ARGS__), 0))
+  |  |  |  |  358|    981|   (lj_assert_fail((g), __FILE__, __LINE__, __func__, __VA_ARGS__), 0))
   |  |  ------------------
   ------------------
-  452|    961|    collide = hashkey(t, &n->key);
-  453|    961|    if (collide != n) {  /* Colliding node not the main node? */
+  452|    981|    collide = hashkey(t, &n->key);
+  453|    981|    if (collide != n) {  /* Colliding node not the main node? */
   ------------------
-  |  Branch (453:9): [True: 1, False: 960]
+  |  Branch (453:9): [True: 0, False: 981]
   ------------------
-  454|      1|      while (noderef(collide->next) != n)  /* Find predecessor. */
+  454|      0|      while (noderef(collide->next) != n)  /* Find predecessor. */
   ------------------
-  |  |  516|      1|#define noderef(r)	(mref((r), Node))
+  |  |  516|      0|#define noderef(r)	(mref((r), Node))
   |  |  ------------------
-  |  |  |  |   36|      1|#define mref(r, t)	((t *)(void *)(r).ptr64)
+  |  |  |  |   36|      0|#define mref(r, t)	((t *)(void *)(r).ptr64)
   |  |  ------------------
   ------------------
-  |  Branch (454:14): [True: 0, False: 1]
+  |  Branch (454:14): [True: 0, False: 0]
   ------------------
   455|      0|	collide = nextnode(collide);
   ------------------
@@ -28013,30 +28013,30 @@ lj_tab_newkey:
   |  |  |  |   36|      0|#define mref(r, t)	((t *)(void *)(r).ptr64)
   |  |  ------------------
   ------------------
-  456|      1|      setmref(collide->next, freenode);  /* Relink chain. */
+  456|      0|      setmref(collide->next, freenode);  /* Relink chain. */
   ------------------
-  |  |   39|      1|#define setmref(r, p)	((r).ptr64 = (uint64_t)(void *)(p))
+  |  |   39|      0|#define setmref(r, p)	((r).ptr64 = (uint64_t)(void *)(p))
   ------------------
   457|       |      /* Copy colliding node into free node and free main node. */
-  458|      1|      freenode->val = n->val;
-  459|      1|      freenode->key = n->key;
-  460|      1|      freenode->next = n->next;
-  461|      1|      setmref(n->next, NULL);
+  458|      0|      freenode->val = n->val;
+  459|      0|      freenode->key = n->key;
+  460|      0|      freenode->next = n->next;
+  461|      0|      setmref(n->next, NULL);
   ------------------
-  |  |   39|      1|#define setmref(r, p)	((r).ptr64 = (uint64_t)(void *)(p))
+  |  |   39|      0|#define setmref(r, p)	((r).ptr64 = (uint64_t)(void *)(p))
   ------------------
-  462|      1|      setnilV(&n->val);
+  462|      0|      setnilV(&n->val);
   ------------------
-  |  |  875|      1|#define setnilV(o)		((o)->it64 = -1)
+  |  |  875|      0|#define setnilV(o)		((o)->it64 = -1)
   ------------------
   463|       |      /* Rechain pseudo-resurrected string keys with colliding hashes. */
-  464|      1|      while (nextnode(freenode)) {
+  464|      0|      while (nextnode(freenode)) {
   ------------------
-  |  |  517|      1|#define nextnode(n)	(mref((n)->next, Node))
+  |  |  517|      0|#define nextnode(n)	(mref((n)->next, Node))
   |  |  ------------------
-  |  |  |  |   36|      1|#define mref(r, t)	((t *)(void *)(r).ptr64)
+  |  |  |  |   36|      0|#define mref(r, t)	((t *)(void *)(r).ptr64)
   |  |  ------------------
-  |  |  |  Branch (517:21): [True: 0, False: 1]
+  |  |  |  Branch (517:21): [True: 0, False: 0]
   |  |  ------------------
   ------------------
   465|      0|	Node *nn = nextnode(freenode);
@@ -28106,18 +28106,18 @@ lj_tab_newkey:
   494|      0|	  freenode = nn;
   495|      0|	}
   496|      0|      }
-  497|    960|    } else {  /* Otherwise use free node. */
-  498|    960|      setmrefr(freenode->next, n->next);  /* Insert into chain. */
+  497|    981|    } else {  /* Otherwise use free node. */
+  498|    981|      setmrefr(freenode->next, n->next);  /* Insert into chain. */
   ------------------
-  |  |   41|    960|#define setmrefr(r, v)	((r).ptr64 = (v).ptr64)
+  |  |   41|    981|#define setmrefr(r, v)	((r).ptr64 = (v).ptr64)
   ------------------
-  499|    960|      setmref(n->next, freenode);
+  499|    981|      setmref(n->next, freenode);
   ------------------
-  |  |   39|    960|#define setmref(r, p)	((r).ptr64 = (uint64_t)(void *)(p))
+  |  |   39|    981|#define setmref(r, p)	((r).ptr64 = (uint64_t)(void *)(p))
   ------------------
-  500|    960|      n = freenode;
-  501|    960|    }
-  502|    961|  }
+  500|    981|      n = freenode;
+  501|    981|    }
+  502|    981|  }
   503|   744k|  n->key.u64 = key->u64;
   504|   744k|  if (LJ_UNLIKELY(tvismzero(&n->key)))
   ------------------
@@ -28196,7 +28196,7 @@ lj_tab_setinth:
   |  |  |  |   36|  94.7k|#define mref(r, t)	((t *)(void *)(r).ptr64)
   |  |  ------------------
   ------------------
-  |  Branch (520:12): [True: 4, False: 94.7k]
+  |  Branch (520:12): [True: 1, False: 94.7k]
   ------------------
   521|  94.7k|  return lj_tab_newkey(L, t, &k);
   522|  94.7k|}
@@ -28238,7 +28238,7 @@ lj_tab_setstr:
   |  |  |  |  ------------------
   |  |  ------------------
   ------------------
-  |  Branch (529:29): [True: 1.67k, False: 55]
+  |  Branch (529:29): [True: 1.67k, False: 53]
   ------------------
   530|  1.67k|      return &n->val;
   531|  98.8k|  } while ((n = nextnode(n)));
@@ -28248,7 +28248,7 @@ lj_tab_setstr:
   |  |  |  |   36|  97.2k|#define mref(r, t)	((t *)(void *)(r).ptr64)
   |  |  ------------------
   ------------------
-  |  Branch (531:12): [True: 0, False: 97.2k]
+  |  Branch (531:12): [True: 1, False: 97.2k]
   ------------------
   532|  97.2k|  setstrV(L, &k, key);
   533|  97.2k|  return lj_tab_newkey(L, t, &k);
