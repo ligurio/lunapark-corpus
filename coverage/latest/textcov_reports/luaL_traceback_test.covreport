@@ -904,78 +904,78 @@ lj_alloc.c:lj_alloc_free:
   |  |  |  |  ------------------
   |  |  |  |  |  |  675|  1.71M|#define NSMALLBINS		(32U)
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (758:22): [True: 1.16M, False: 543k]
+  |  |  |  |  |  Branch (758:22): [True: 1.17M, False: 542k]
   |  |  |  |  ------------------
   |  |  ------------------
   |  |                 if (is_small(S)) { unlink_small_chunk(M, P, S)\
   |  |  ------------------
-  |  |  |  |  844|  1.16M|#define unlink_small_chunk(M, P, S) {\
-  |  |  |  |  845|  1.16M|  mchunkptr F = P->fd;\
-  |  |  |  |  846|  1.16M|  mchunkptr B = P->bk;\
-  |  |  |  |  847|  1.16M|  bindex_t I = small_index(S);\
+  |  |  |  |  844|  1.17M|#define unlink_small_chunk(M, P, S) {\
+  |  |  |  |  845|  1.17M|  mchunkptr F = P->fd;\
+  |  |  |  |  846|  1.17M|  mchunkptr B = P->bk;\
+  |  |  |  |  847|  1.17M|  bindex_t I = small_index(S);\
   |  |  |  |  ------------------
-  |  |  |  |  |  |  759|  1.16M|#define small_index(s)		((s)  >> SMALLBIN_SHIFT)
+  |  |  |  |  |  |  759|  1.17M|#define small_index(s)		((s)  >> SMALLBIN_SHIFT)
   |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |  |  |  677|  1.16M|#define SMALLBIN_SHIFT		(3U)
+  |  |  |  |  |  |  |  |  677|  1.17M|#define SMALLBIN_SHIFT		(3U)
   |  |  |  |  |  |  ------------------
   |  |  |  |  ------------------
-  |  |  |  |  848|  1.16M|  if (F == B) {\
+  |  |  |  |  848|  1.17M|  if (F == B) {\
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (848:7): [True: 524k, False: 644k]
+  |  |  |  |  |  Branch (848:7): [True: 526k, False: 644k]
   |  |  |  |  ------------------
-  |  |  |  |  849|   524k|    clear_smallmap(M, I);\
+  |  |  |  |  849|   526k|    clear_smallmap(M, I);\
   |  |  |  |  ------------------
-  |  |  |  |  |  |  802|   524k|#define clear_smallmap(M,i)	((M)->smallmap &= ~idx2bit(i))
+  |  |  |  |  |  |  802|   526k|#define clear_smallmap(M,i)	((M)->smallmap &= ~idx2bit(i))
   |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |  |  |  798|   524k|#define idx2bit(i)		((binmap_t)(1) << (i))
+  |  |  |  |  |  |  |  |  798|   526k|#define idx2bit(i)		((binmap_t)(1) << (i))
   |  |  |  |  |  |  ------------------
   |  |  |  |  ------------------
   |  |  |  |  850|   644k|  } else {\
   |  |  |  |  851|   644k|    F->bk = B;\
   |  |  |  |  852|   644k|    B->fd = F;\
   |  |  |  |  853|   644k|  }\
-  |  |  |  |  854|  1.16M|}
+  |  |  |  |  854|  1.17M|}
   |  |  ------------------
-  |  |  975|  1.16M|  } else { tchunkptr TP = (tchunkptr)(P); unlink_large_chunk(M, TP); }
+  |  |  975|  1.17M|  } else { tchunkptr TP = (tchunkptr)(P); unlink_large_chunk(M, TP); }
   |  |  ------------------
-  |  |  |  |  921|   543k|#define unlink_large_chunk(M, X) {\
-  |  |  |  |  922|   543k|  tchunkptr XP = X->parent;\
-  |  |  |  |  923|   543k|  tchunkptr R;\
-  |  |  |  |  924|   543k|  if (X->bk != X) {\
+  |  |  |  |  921|   542k|#define unlink_large_chunk(M, X) {\
+  |  |  |  |  922|   542k|  tchunkptr XP = X->parent;\
+  |  |  |  |  923|   542k|  tchunkptr R;\
+  |  |  |  |  924|   542k|  if (X->bk != X) {\
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (924:7): [True: 9.98k, False: 533k]
+  |  |  |  |  |  Branch (924:7): [True: 9.60k, False: 532k]
   |  |  |  |  ------------------
-  |  |  |  |  925|  9.98k|    tchunkptr F = X->fd;\
-  |  |  |  |  926|  9.98k|    R = X->bk;\
-  |  |  |  |  927|  9.98k|    F->bk = R;\
-  |  |  |  |  928|  9.98k|    R->fd = F;\
-  |  |  |  |  929|   533k|  } else {\
-  |  |  |  |  930|   533k|    tchunkptr *RP;\
-  |  |  |  |  931|   533k|    if (((R = *(RP = &(X->child[1]))) != 0) ||\
+  |  |  |  |  925|  9.60k|    tchunkptr F = X->fd;\
+  |  |  |  |  926|  9.60k|    R = X->bk;\
+  |  |  |  |  927|  9.60k|    F->bk = R;\
+  |  |  |  |  928|  9.60k|    R->fd = F;\
+  |  |  |  |  929|   532k|  } else {\
+  |  |  |  |  930|   532k|    tchunkptr *RP;\
+  |  |  |  |  931|   532k|    if (((R = *(RP = &(X->child[1]))) != 0) ||\
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (931:9): [True: 26.9k, False: 506k]
+  |  |  |  |  |  Branch (931:9): [True: 26.7k, False: 505k]
   |  |  |  |  ------------------
-  |  |  |  |  932|   533k|	((R = *(RP = &(X->child[0]))) != 0)) {\
+  |  |  |  |  932|   532k|	((R = *(RP = &(X->child[0]))) != 0)) {\
   |  |  |  |  ------------------
   |  |  |  |  |  Branch (932:2): [True: 24.4k, False: 481k]
   |  |  |  |  ------------------
-  |  |  |  |  933|  51.4k|      tchunkptr *CP;\
-  |  |  |  |  934|  53.8k|      while ((*(CP = &(R->child[1])) != 0) ||\
+  |  |  |  |  933|  51.1k|      tchunkptr *CP;\
+  |  |  |  |  934|  53.4k|      while ((*(CP = &(R->child[1])) != 0) ||\
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (934:14): [True: 1.22k, False: 52.6k]
+  |  |  |  |  |  Branch (934:14): [True: 1.11k, False: 52.3k]
   |  |  |  |  ------------------
-  |  |  |  |  935|  53.8k|	     (*(CP = &(R->child[0])) != 0)) {\
+  |  |  |  |  935|  53.4k|	     (*(CP = &(R->child[0])) != 0)) {\
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (935:7): [True: 1.27k, False: 51.4k]
+  |  |  |  |  |  Branch (935:7): [True: 1.17k, False: 51.1k]
   |  |  |  |  ------------------
-  |  |  |  |  936|  2.49k|	R = *(RP = CP);\
-  |  |  |  |  937|  2.49k|      }\
-  |  |  |  |  938|  51.4k|      *RP = 0;\
-  |  |  |  |  939|  51.4k|    }\
-  |  |  |  |  940|   533k|  }\
-  |  |  |  |  941|   543k|  if (XP != 0) {\
+  |  |  |  |  936|  2.28k|	R = *(RP = CP);\
+  |  |  |  |  937|  2.28k|      }\
+  |  |  |  |  938|  51.1k|      *RP = 0;\
+  |  |  |  |  939|  51.1k|    }\
+  |  |  |  |  940|   532k|  }\
+  |  |  |  |  941|   542k|  if (XP != 0) {\
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (941:7): [True: 537k, False: 5.27k]
+  |  |  |  |  |  Branch (941:7): [True: 537k, False: 5.07k]
   |  |  |  |  ------------------
   |  |  |  |  942|   537k|    tbinptr *H = treebin_at(M, X->index);\
   |  |  |  |  ------------------
@@ -983,51 +983,51 @@ lj_alloc.c:lj_alloc_free:
   |  |  |  |  ------------------
   |  |  |  |  943|   537k|    if (X == *H) {\
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (943:9): [True: 452k, False: 85.0k]
+  |  |  |  |  |  Branch (943:9): [True: 452k, False: 84.8k]
   |  |  |  |  ------------------
   |  |  |  |  944|   452k|      if ((*H = R) == 0) \
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (944:11): [True: 400k, False: 52.7k]
+  |  |  |  |  |  Branch (944:11): [True: 399k, False: 52.3k]
   |  |  |  |  ------------------
   |  |  |  |  945|   452k|	clear_treemap(M, X->index);\
   |  |  |  |  ------------------
-  |  |  |  |  |  |  806|   400k|#define clear_treemap(M,i)	((M)->treemap  &= ~idx2bit(i))
+  |  |  |  |  |  |  806|   399k|#define clear_treemap(M,i)	((M)->treemap  &= ~idx2bit(i))
   |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |  |  |  798|   400k|#define idx2bit(i)		((binmap_t)(1) << (i))
+  |  |  |  |  |  |  |  |  798|   399k|#define idx2bit(i)		((binmap_t)(1) << (i))
   |  |  |  |  |  |  ------------------
   |  |  |  |  ------------------
   |  |  |  |  946|   452k|    } else {\
-  |  |  |  |  947|  85.0k|      if (XP->child[0] == X) \
+  |  |  |  |  947|  84.8k|      if (XP->child[0] == X) \
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (947:11): [True: 47.2k, False: 37.8k]
+  |  |  |  |  |  Branch (947:11): [True: 47.1k, False: 37.7k]
   |  |  |  |  ------------------
-  |  |  |  |  948|  85.0k|	XP->child[0] = R;\
-  |  |  |  |  949|  85.0k|      else \
-  |  |  |  |  950|  85.0k|	XP->child[1] = R;\
-  |  |  |  |  951|  85.0k|    }\
+  |  |  |  |  948|  84.8k|	XP->child[0] = R;\
+  |  |  |  |  949|  84.8k|      else \
+  |  |  |  |  950|  84.8k|	XP->child[1] = R;\
+  |  |  |  |  951|  84.8k|    }\
   |  |  |  |  952|   537k|    if (R != 0) {\
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (952:9): [True: 56.1k, False: 481k]
+  |  |  |  |  |  Branch (952:9): [True: 55.7k, False: 481k]
   |  |  |  |  ------------------
-  |  |  |  |  953|  56.1k|      tchunkptr C0, C1;\
-  |  |  |  |  954|  56.1k|      R->parent = XP;\
-  |  |  |  |  955|  56.1k|      if ((C0 = X->child[0]) != 0) {\
+  |  |  |  |  953|  55.7k|      tchunkptr C0, C1;\
+  |  |  |  |  954|  55.7k|      R->parent = XP;\
+  |  |  |  |  955|  55.7k|      if ((C0 = X->child[0]) != 0) {\
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (955:11): [True: 4.56k, False: 51.5k]
+  |  |  |  |  |  Branch (955:11): [True: 4.39k, False: 51.3k]
   |  |  |  |  ------------------
-  |  |  |  |  956|  4.56k|	R->child[0] = C0;\
-  |  |  |  |  957|  4.56k|	C0->parent = R;\
-  |  |  |  |  958|  4.56k|      }\
-  |  |  |  |  959|  56.1k|      if ((C1 = X->child[1]) != 0) {\
+  |  |  |  |  956|  4.39k|	R->child[0] = C0;\
+  |  |  |  |  957|  4.39k|	C0->parent = R;\
+  |  |  |  |  958|  4.39k|      }\
+  |  |  |  |  959|  55.7k|      if ((C1 = X->child[1]) != 0) {\
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (959:11): [True: 1.76k, False: 54.3k]
+  |  |  |  |  |  Branch (959:11): [True: 1.69k, False: 54.0k]
   |  |  |  |  ------------------
-  |  |  |  |  960|  1.76k|	R->child[1] = C1;\
-  |  |  |  |  961|  1.76k|	C1->parent = R;\
-  |  |  |  |  962|  1.76k|      }\
-  |  |  |  |  963|  56.1k|    }\
+  |  |  |  |  960|  1.69k|	R->child[1] = C1;\
+  |  |  |  |  961|  1.69k|	C1->parent = R;\
+  |  |  |  |  962|  1.69k|      }\
+  |  |  |  |  963|  55.7k|    }\
   |  |  |  |  964|   537k|  }\
-  |  |  |  |  965|   543k|}
+  |  |  |  |  965|   542k|}
   |  |  ------------------
   ------------------
  1590|  1.71M|	} else if ((next->head & INUSE_BITS) == INUSE_BITS) {
@@ -1112,30 +1112,30 @@ lj_alloc.c:lj_alloc_free:
   ------------------
  1598|  2.37M|      if (next == fm->top) {
   ------------------
-  |  Branch (1598:11): [True: 222k, False: 2.15M]
+  |  Branch (1598:11): [True: 223k, False: 2.15M]
   ------------------
- 1599|   222k|	size_t tsize = fm->topsize += psize;
- 1600|   222k|	fm->top = p;
- 1601|   222k|	p->head = tsize | PINUSE_BIT;
+ 1599|   223k|	size_t tsize = fm->topsize += psize;
+ 1600|   223k|	fm->top = p;
+ 1601|   223k|	p->head = tsize | PINUSE_BIT;
   ------------------
-  |  |  595|   222k|#define PINUSE_BIT		(SIZE_T_ONE)
+  |  |  595|   223k|#define PINUSE_BIT		(SIZE_T_ONE)
   |  |  ------------------
-  |  |  |  |   55|   222k|#define SIZE_T_ONE		((size_t)1)
+  |  |  |  |   55|   223k|#define SIZE_T_ONE		((size_t)1)
   |  |  ------------------
   ------------------
- 1602|   222k|	if (p == fm->dv) {
+ 1602|   223k|	if (p == fm->dv) {
   ------------------
-  |  Branch (1602:6): [True: 0, False: 222k]
+  |  Branch (1602:6): [True: 0, False: 223k]
   ------------------
  1603|      0|	  fm->dv = 0;
  1604|      0|	  fm->dvsize = 0;
  1605|      0|	}
- 1606|   222k|	if (tsize > fm->trim_check)
+ 1606|   223k|	if (tsize > fm->trim_check)
   ------------------
-  |  Branch (1606:6): [True: 0, False: 222k]
+  |  Branch (1606:6): [True: 0, False: 223k]
   ------------------
  1607|      0|	  alloc_trim(fm, 0);
- 1608|   222k|	return NULL;
+ 1608|   223k|	return NULL;
  1609|  2.15M|      } else if (next == fm->dv) {
   ------------------
   |  Branch (1609:18): [True: 0, False: 2.15M]
@@ -1191,7 +1191,7 @@ lj_alloc.c:lj_alloc_free:
   |  |  |  |  ------------------
   |  |  |  |  |  |  675|  2.15M|#define NSMALLBINS		(32U)
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (758:22): [True: 1.44M, False: 707k]
+  |  |  |  |  |  Branch (758:22): [True: 1.44M, False: 706k]
   |  |  |  |  ------------------
   |  |  ------------------
   |  |                 if (is_small(S)) { unlink_small_chunk(M, P, S)\
@@ -1225,44 +1225,44 @@ lj_alloc.c:lj_alloc_free:
   |  |  ------------------
   |  |  975|  1.44M|  } else { tchunkptr TP = (tchunkptr)(P); unlink_large_chunk(M, TP); }
   |  |  ------------------
-  |  |  |  |  921|   707k|#define unlink_large_chunk(M, X) {\
-  |  |  |  |  922|   707k|  tchunkptr XP = X->parent;\
-  |  |  |  |  923|   707k|  tchunkptr R;\
-  |  |  |  |  924|   707k|  if (X->bk != X) {\
+  |  |  |  |  921|   706k|#define unlink_large_chunk(M, X) {\
+  |  |  |  |  922|   706k|  tchunkptr XP = X->parent;\
+  |  |  |  |  923|   706k|  tchunkptr R;\
+  |  |  |  |  924|   706k|  if (X->bk != X) {\
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (924:7): [True: 6.20k, False: 700k]
+  |  |  |  |  |  Branch (924:7): [True: 6.25k, False: 700k]
   |  |  |  |  ------------------
-  |  |  |  |  925|  6.20k|    tchunkptr F = X->fd;\
-  |  |  |  |  926|  6.20k|    R = X->bk;\
-  |  |  |  |  927|  6.20k|    F->bk = R;\
-  |  |  |  |  928|  6.20k|    R->fd = F;\
+  |  |  |  |  925|  6.25k|    tchunkptr F = X->fd;\
+  |  |  |  |  926|  6.25k|    R = X->bk;\
+  |  |  |  |  927|  6.25k|    F->bk = R;\
+  |  |  |  |  928|  6.25k|    R->fd = F;\
   |  |  |  |  929|   700k|  } else {\
   |  |  |  |  930|   700k|    tchunkptr *RP;\
   |  |  |  |  931|   700k|    if (((R = *(RP = &(X->child[1]))) != 0) ||\
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (931:9): [True: 21.2k, False: 679k]
+  |  |  |  |  |  Branch (931:9): [True: 21.0k, False: 679k]
   |  |  |  |  ------------------
   |  |  |  |  932|   700k|	((R = *(RP = &(X->child[0]))) != 0)) {\
   |  |  |  |  ------------------
   |  |  |  |  |  Branch (932:2): [True: 23.2k, False: 656k]
   |  |  |  |  ------------------
-  |  |  |  |  933|  44.4k|      tchunkptr *CP;\
-  |  |  |  |  934|  46.0k|      while ((*(CP = &(R->child[1])) != 0) ||\
+  |  |  |  |  933|  44.3k|      tchunkptr *CP;\
+  |  |  |  |  934|  45.7k|      while ((*(CP = &(R->child[1])) != 0) ||\
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (934:14): [True: 714, False: 45.2k]
+  |  |  |  |  |  Branch (934:14): [True: 704, False: 45.0k]
   |  |  |  |  ------------------
-  |  |  |  |  935|  46.0k|	     (*(CP = &(R->child[0])) != 0)) {\
+  |  |  |  |  935|  45.7k|	     (*(CP = &(R->child[0])) != 0)) {\
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (935:7): [True: 818, False: 44.4k]
+  |  |  |  |  |  Branch (935:7): [True: 795, False: 44.3k]
   |  |  |  |  ------------------
-  |  |  |  |  936|  1.53k|	R = *(RP = CP);\
-  |  |  |  |  937|  1.53k|      }\
-  |  |  |  |  938|  44.4k|      *RP = 0;\
-  |  |  |  |  939|  44.4k|    }\
+  |  |  |  |  936|  1.49k|	R = *(RP = CP);\
+  |  |  |  |  937|  1.49k|      }\
+  |  |  |  |  938|  44.3k|      *RP = 0;\
+  |  |  |  |  939|  44.3k|    }\
   |  |  |  |  940|   700k|  }\
-  |  |  |  |  941|   707k|  if (XP != 0) {\
+  |  |  |  |  941|   706k|  if (XP != 0) {\
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (941:7): [True: 703k, False: 3.35k]
+  |  |  |  |  |  Branch (941:7): [True: 703k, False: 3.37k]
   |  |  |  |  ------------------
   |  |  |  |  942|   703k|    tbinptr *H = treebin_at(M, X->index);\
   |  |  |  |  ------------------
@@ -1274,7 +1274,7 @@ lj_alloc.c:lj_alloc_free:
   |  |  |  |  ------------------
   |  |  |  |  944|   612k|      if ((*H = R) == 0) \
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (944:11): [True: 567k, False: 45.2k]
+  |  |  |  |  |  Branch (944:11): [True: 567k, False: 45.0k]
   |  |  |  |  ------------------
   |  |  |  |  945|   612k|	clear_treemap(M, X->index);\
   |  |  |  |  ------------------
@@ -1286,7 +1286,7 @@ lj_alloc.c:lj_alloc_free:
   |  |  |  |  946|   612k|    } else {\
   |  |  |  |  947|  90.8k|      if (XP->child[0] == X) \
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (947:11): [True: 53.2k, False: 37.6k]
+  |  |  |  |  |  Branch (947:11): [True: 53.1k, False: 37.6k]
   |  |  |  |  ------------------
   |  |  |  |  948|  90.8k|	XP->child[0] = R;\
   |  |  |  |  949|  90.8k|      else \
@@ -1294,27 +1294,27 @@ lj_alloc.c:lj_alloc_free:
   |  |  |  |  951|  90.8k|    }\
   |  |  |  |  952|   703k|    if (R != 0) {\
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (952:9): [True: 47.3k, False: 656k]
+  |  |  |  |  |  Branch (952:9): [True: 47.1k, False: 656k]
   |  |  |  |  ------------------
-  |  |  |  |  953|  47.3k|      tchunkptr C0, C1;\
-  |  |  |  |  954|  47.3k|      R->parent = XP;\
-  |  |  |  |  955|  47.3k|      if ((C0 = X->child[0]) != 0) {\
+  |  |  |  |  953|  47.1k|      tchunkptr C0, C1;\
+  |  |  |  |  954|  47.1k|      R->parent = XP;\
+  |  |  |  |  955|  47.1k|      if ((C0 = X->child[0]) != 0) {\
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (955:11): [True: 2.94k, False: 44.3k]
+  |  |  |  |  |  Branch (955:11): [True: 2.79k, False: 44.3k]
   |  |  |  |  ------------------
-  |  |  |  |  956|  2.94k|	R->child[0] = C0;\
-  |  |  |  |  957|  2.94k|	C0->parent = R;\
-  |  |  |  |  958|  2.94k|      }\
-  |  |  |  |  959|  47.3k|      if ((C1 = X->child[1]) != 0) {\
+  |  |  |  |  956|  2.79k|	R->child[0] = C0;\
+  |  |  |  |  957|  2.79k|	C0->parent = R;\
+  |  |  |  |  958|  2.79k|      }\
+  |  |  |  |  959|  47.1k|      if ((C1 = X->child[1]) != 0) {\
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (959:11): [True: 1.01k, False: 46.3k]
+  |  |  |  |  |  Branch (959:11): [True: 1.05k, False: 46.1k]
   |  |  |  |  ------------------
-  |  |  |  |  960|  1.01k|	R->child[1] = C1;\
-  |  |  |  |  961|  1.01k|	C1->parent = R;\
-  |  |  |  |  962|  1.01k|      }\
-  |  |  |  |  963|  47.3k|    }\
+  |  |  |  |  960|  1.05k|	R->child[1] = C1;\
+  |  |  |  |  961|  1.05k|	C1->parent = R;\
+  |  |  |  |  962|  1.05k|      }\
+  |  |  |  |  963|  47.1k|    }\
   |  |  |  |  964|   703k|  }\
-  |  |  |  |  965|   707k|}
+  |  |  |  |  965|   706k|}
   |  |  ------------------
   ------------------
  1618|  2.15M|	set_size_and_pinuse_of_free_chunk(p, psize);
@@ -1379,7 +1379,7 @@ lj_alloc.c:lj_alloc_free:
   |  |  ------------------
   |  |  |  |  675|  3.86M|#define NSMALLBINS		(32U)
   |  |  ------------------
-  |  |  |  Branch (758:22): [True: 2.61M, False: 1.25M]
+  |  |  |  Branch (758:22): [True: 2.61M, False: 1.24M]
   |  |  ------------------
   ------------------
  1629|  2.61M|      insert_small_chunk(fm, p, psize);
@@ -1422,59 +1422,59 @@ lj_alloc.c:lj_alloc_free:
   |  |  841|  2.61M|}
   ------------------
  1630|  2.61M|    } else {
- 1631|  1.25M|      tchunkptr tp = (tchunkptr)p;
- 1632|  1.25M|      insert_large_chunk(fm, tp, psize);
+ 1631|  1.24M|      tchunkptr tp = (tchunkptr)p;
+ 1632|  1.24M|      insert_large_chunk(fm, tp, psize);
   ------------------
-  |  |  882|  1.25M|#define insert_large_chunk(M, X, S) {\
-  |  |  883|  1.25M|  tbinptr *H;\
-  |  |  884|  1.25M|  bindex_t I;\
-  |  |  885|  1.25M|  compute_tree_index(S, I);\
+  |  |  882|  1.24M|#define insert_large_chunk(M, X, S) {\
+  |  |  883|  1.24M|  tbinptr *H;\
+  |  |  884|  1.24M|  bindex_t I;\
+  |  |  885|  1.24M|  compute_tree_index(S, I);\
   |  |  ------------------
-  |  |  |  |  768|  1.25M|#define compute_tree_index(S, I)\
-  |  |  |  |  769|  1.25M|{\
-  |  |  |  |  770|  1.25M|  unsigned int X = (unsigned int)(S >> TREEBIN_SHIFT);\
+  |  |  |  |  768|  1.24M|#define compute_tree_index(S, I)\
+  |  |  |  |  769|  1.24M|{\
+  |  |  |  |  770|  1.24M|  unsigned int X = (unsigned int)(S >> TREEBIN_SHIFT);\
   |  |  |  |  ------------------
-  |  |  |  |  |  |  679|  1.25M|#define TREEBIN_SHIFT		(8U)
+  |  |  |  |  |  |  679|  1.24M|#define TREEBIN_SHIFT		(8U)
   |  |  |  |  ------------------
-  |  |  |  |  771|  1.25M|  if (X == 0) {\
+  |  |  |  |  771|  1.24M|  if (X == 0) {\
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (771:7): [True: 0, False: 1.25M]
+  |  |  |  |  |  Branch (771:7): [True: 0, False: 1.24M]
   |  |  |  |  ------------------
   |  |  |  |  772|      0|    I = 0;\
-  |  |  |  |  773|  1.25M|  } else if (X > 0xFFFF) {\
+  |  |  |  |  773|  1.24M|  } else if (X > 0xFFFF) {\
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (773:14): [True: 0, False: 1.25M]
+  |  |  |  |  |  Branch (773:14): [True: 0, False: 1.24M]
   |  |  |  |  ------------------
   |  |  |  |  774|      0|    I = NTREEBINS-1;\
   |  |  |  |  ------------------
   |  |  |  |  |  |  676|      0|#define NTREEBINS		(32U)
   |  |  |  |  ------------------
-  |  |  |  |  775|  1.25M|  } else {\
-  |  |  |  |  776|  1.25M|    unsigned int K = lj_fls(X);\
+  |  |  |  |  775|  1.24M|  } else {\
+  |  |  |  |  776|  1.24M|    unsigned int K = lj_fls(X);\
   |  |  |  |  ------------------
-  |  |  |  |  |  |  150|  1.25M|#define lj_fls(x)	((uint32_t)(__builtin_clz(x)^31))
+  |  |  |  |  |  |  150|  1.24M|#define lj_fls(x)	((uint32_t)(__builtin_clz(x)^31))
   |  |  |  |  ------------------
-  |  |  |  |  777|  1.25M|    I =  (bindex_t)((K << 1) + ((S >> (K + (TREEBIN_SHIFT-1)) & 1)));\
+  |  |  |  |  777|  1.24M|    I =  (bindex_t)((K << 1) + ((S >> (K + (TREEBIN_SHIFT-1)) & 1)));\
   |  |  |  |  ------------------
-  |  |  |  |  |  |  679|  1.25M|#define TREEBIN_SHIFT		(8U)
+  |  |  |  |  |  |  679|  1.24M|#define TREEBIN_SHIFT		(8U)
   |  |  |  |  ------------------
-  |  |  |  |  778|  1.25M|  }\
-  |  |  |  |  779|  1.25M|}
+  |  |  |  |  778|  1.24M|  }\
+  |  |  |  |  779|  1.24M|}
   |  |  ------------------
-  |  |  886|  1.25M|  H = treebin_at(M, I);\
+  |  |  886|  1.24M|  H = treebin_at(M, I);\
   |  |  ------------------
-  |  |  |  |  765|  1.25M|#define treebin_at(M,i)		(&((M)->treebins[i]))
+  |  |  |  |  765|  1.24M|#define treebin_at(M,i)		(&((M)->treebins[i]))
   |  |  ------------------
-  |  |  887|  1.25M|  X->index = I;\
-  |  |  888|  1.25M|  X->child[0] = X->child[1] = 0;\
-  |  |  889|  1.25M|  if (!treemap_is_marked(M, I)) {\
+  |  |  887|  1.24M|  X->index = I;\
+  |  |  888|  1.24M|  X->child[0] = X->child[1] = 0;\
+  |  |  889|  1.24M|  if (!treemap_is_marked(M, I)) {\
   |  |  ------------------
-  |  |  |  |  807|  1.25M|#define treemap_is_marked(M,i)	((M)->treemap  &   idx2bit(i))
+  |  |  |  |  807|  1.24M|#define treemap_is_marked(M,i)	((M)->treemap  &   idx2bit(i))
   |  |  |  |  ------------------
-  |  |  |  |  |  |  798|  1.25M|#define idx2bit(i)		((binmap_t)(1) << (i))
+  |  |  |  |  |  |  798|  1.24M|#define idx2bit(i)		((binmap_t)(1) << (i))
   |  |  |  |  ------------------
   |  |  ------------------
-  |  |  |  Branch (889:7): [True: 967k, False: 282k]
+  |  |  |  Branch (889:7): [True: 967k, False: 281k]
   |  |  ------------------
   |  |  890|   967k|    mark_treemap(M, I);\
   |  |  ------------------
@@ -1487,89 +1487,89 @@ lj_alloc.c:lj_alloc_free:
   |  |  892|   967k|    X->parent = (tchunkptr)H;\
   |  |  893|   967k|    X->fd = X->bk = X;\
   |  |  894|   967k|  } else {\
-  |  |  895|   282k|    tchunkptr T = *H;\
-  |  |  896|   282k|    size_t K = S << leftshift_for_tree_index(I);\
+  |  |  895|   281k|    tchunkptr T = *H;\
+  |  |  896|   281k|    size_t K = S << leftshift_for_tree_index(I);\
   |  |  ------------------
-  |  |  |  |  787|   282k|   ((i == NTREEBINS-1)? 0 : \
+  |  |  |  |  787|   281k|   ((i == NTREEBINS-1)? 0 : \
   |  |  |  |  ------------------
-  |  |  |  |  |  |  676|   282k|#define NTREEBINS		(32U)
+  |  |  |  |  |  |  676|   281k|#define NTREEBINS		(32U)
   |  |  |  |  ------------------
-  |  |  |  |  |  Branch (787:5): [True: 0, False: 282k]
+  |  |  |  |  |  Branch (787:5): [True: 0, False: 281k]
   |  |  |  |  ------------------
-  |  |  |  |  788|   282k|    ((SIZE_T_BITSIZE-SIZE_T_ONE) - (((i) >> 1) + TREEBIN_SHIFT - 2)))
+  |  |  |  |  788|   281k|    ((SIZE_T_BITSIZE-SIZE_T_ONE) - (((i) >> 1) + TREEBIN_SHIFT - 2)))
   |  |  |  |  ------------------
-  |  |  |  |  |  |   50|   282k|#define SIZE_T_BITSIZE		(sizeof(size_t) << 3)
+  |  |  |  |  |  |   50|   281k|#define SIZE_T_BITSIZE		(sizeof(size_t) << 3)
   |  |  |  |  ------------------
   |  |  |  |                   ((SIZE_T_BITSIZE-SIZE_T_ONE) - (((i) >> 1) + TREEBIN_SHIFT - 2)))
   |  |  |  |  ------------------
-  |  |  |  |  |  |   55|   282k|#define SIZE_T_ONE		((size_t)1)
+  |  |  |  |  |  |   55|   281k|#define SIZE_T_ONE		((size_t)1)
   |  |  |  |  ------------------
   |  |  |  |                   ((SIZE_T_BITSIZE-SIZE_T_ONE) - (((i) >> 1) + TREEBIN_SHIFT - 2)))
   |  |  |  |  ------------------
-  |  |  |  |  |  |  679|   282k|#define TREEBIN_SHIFT		(8U)
+  |  |  |  |  |  |  679|   281k|#define TREEBIN_SHIFT		(8U)
   |  |  |  |  ------------------
   |  |  ------------------
-  |  |  897|   298k|    for (;;) {\
-  |  |  898|   298k|      if (chunksize(T) != S) {\
+  |  |  897|   297k|    for (;;) {\
+  |  |  898|   297k|      if (chunksize(T) != S) {\
   |  |  ------------------
-  |  |  |  |  605|   298k|#define chunksize(p)		((p)->head & ~(INUSE_BITS))
+  |  |  |  |  605|   297k|#define chunksize(p)		((p)->head & ~(INUSE_BITS))
   |  |  |  |  ------------------
-  |  |  |  |  |  |  597|   298k|#define INUSE_BITS		(PINUSE_BIT|CINUSE_BIT)
+  |  |  |  |  |  |  597|   297k|#define INUSE_BITS		(PINUSE_BIT|CINUSE_BIT)
   |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |  |  |  595|   298k|#define PINUSE_BIT		(SIZE_T_ONE)
+  |  |  |  |  |  |  |  |  595|   297k|#define PINUSE_BIT		(SIZE_T_ONE)
   |  |  |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |  |  |  |  |   55|   298k|#define SIZE_T_ONE		((size_t)1)
+  |  |  |  |  |  |  |  |  |  |   55|   297k|#define SIZE_T_ONE		((size_t)1)
   |  |  |  |  |  |  |  |  ------------------
   |  |  |  |  |  |  ------------------
   |  |  |  |  |  |               #define INUSE_BITS		(PINUSE_BIT|CINUSE_BIT)
   |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |  |  |  596|   298k|#define CINUSE_BIT		(SIZE_T_TWO)
+  |  |  |  |  |  |  |  |  596|   297k|#define CINUSE_BIT		(SIZE_T_TWO)
   |  |  |  |  |  |  |  |  ------------------
-  |  |  |  |  |  |  |  |  |  |   56|   298k|#define SIZE_T_TWO		((size_t)2)
+  |  |  |  |  |  |  |  |  |  |   56|   297k|#define SIZE_T_TWO		((size_t)2)
   |  |  |  |  |  |  |  |  ------------------
   |  |  |  |  |  |  ------------------
   |  |  |  |  ------------------
   |  |  ------------------
-  |  |  |  Branch (898:11): [True: 282k, False: 16.1k]
+  |  |  |  Branch (898:11): [True: 281k, False: 15.8k]
   |  |  ------------------
-  |  |  899|   282k|	tchunkptr *C = &(T->child[(K >> (SIZE_T_BITSIZE-SIZE_T_ONE)) & 1]);\
+  |  |  899|   281k|	tchunkptr *C = &(T->child[(K >> (SIZE_T_BITSIZE-SIZE_T_ONE)) & 1]);\
   |  |  ------------------
-  |  |  |  |   50|   282k|#define SIZE_T_BITSIZE		(sizeof(size_t) << 3)
+  |  |  |  |   50|   281k|#define SIZE_T_BITSIZE		(sizeof(size_t) << 3)
   |  |  ------------------
   |  |               	tchunkptr *C = &(T->child[(K >> (SIZE_T_BITSIZE-SIZE_T_ONE)) & 1]);\
   |  |  ------------------
-  |  |  |  |   55|   282k|#define SIZE_T_ONE		((size_t)1)
+  |  |  |  |   55|   281k|#define SIZE_T_ONE		((size_t)1)
   |  |  ------------------
-  |  |  900|   282k|	K <<= 1;\
-  |  |  901|   282k|	if (*C != 0) {\
+  |  |  900|   281k|	K <<= 1;\
+  |  |  901|   281k|	if (*C != 0) {\
   |  |  ------------------
-  |  |  |  Branch (901:6): [True: 16.4k, False: 266k]
+  |  |  |  Branch (901:6): [True: 16.0k, False: 265k]
   |  |  ------------------
-  |  |  902|  16.4k|	  T = *C;\
-  |  |  903|   266k|	} else {\
-  |  |  904|   266k|	  *C = X;\
-  |  |  905|   266k|	  X->parent = T;\
-  |  |  906|   266k|	  X->fd = X->bk = X;\
-  |  |  907|   266k|	  break;\
-  |  |  908|   266k|	}\
-  |  |  909|   282k|      } else {\
-  |  |  910|  16.1k|	tchunkptr F = T->fd;\
-  |  |  911|  16.1k|	T->fd = F->bk = X;\
-  |  |  912|  16.1k|	X->fd = F;\
-  |  |  913|  16.1k|	X->bk = T;\
-  |  |  914|  16.1k|	X->parent = 0;\
-  |  |  915|  16.1k|	break;\
-  |  |  916|  16.1k|      }\
-  |  |  917|   298k|    }\
-  |  |  918|   282k|  }\
-  |  |  919|  1.25M|}
+  |  |  902|  16.0k|	  T = *C;\
+  |  |  903|   265k|	} else {\
+  |  |  904|   265k|	  *C = X;\
+  |  |  905|   265k|	  X->parent = T;\
+  |  |  906|   265k|	  X->fd = X->bk = X;\
+  |  |  907|   265k|	  break;\
+  |  |  908|   265k|	}\
+  |  |  909|   281k|      } else {\
+  |  |  910|  15.8k|	tchunkptr F = T->fd;\
+  |  |  911|  15.8k|	T->fd = F->bk = X;\
+  |  |  912|  15.8k|	X->fd = F;\
+  |  |  913|  15.8k|	X->bk = T;\
+  |  |  914|  15.8k|	X->parent = 0;\
+  |  |  915|  15.8k|	break;\
+  |  |  916|  15.8k|      }\
+  |  |  917|   297k|    }\
+  |  |  918|   281k|  }\
+  |  |  919|  1.24M|}
   ------------------
- 1633|  1.25M|      if (--fm->release_checks == 0)
+ 1633|  1.24M|      if (--fm->release_checks == 0)
   ------------------
-  |  Branch (1633:11): [True: 0, False: 1.25M]
+  |  Branch (1633:11): [True: 0, False: 1.24M]
   ------------------
  1634|      0|	release_unused_segments(fm);
- 1635|  1.25M|    }
+ 1635|  1.24M|    }
  1636|  3.86M|  }
  1637|  4.17M|  return NULL;
  1638|  4.39M|#endif
@@ -9146,7 +9146,7 @@ lj_str_new:
   ------------------
   342|   459k|      if (sx->hash == hash && sx->len == len) {
   ------------------
-  |  Branch (342:11): [True: 121k, False: 338k]
+  |  Branch (342:11): [True: 121k, False: 337k]
   |  Branch (342:31): [True: 121k, False: 0]
   ------------------
   343|   121k|	if (memcmp(str, strdata(sx), len) == 0) {
@@ -9203,15 +9203,15 @@ lj_str_new:
   346|   121k|	}
   347|      0|	coll++;
   348|      0|      }
-  349|   338k|      coll++;
-  350|   338k|      o = gcnext(o);
+  349|   337k|      coll++;
+  350|   337k|      o = gcnext(o);
   ------------------
-  |  |   90|   338k|#define gcnext(gc)	(gcref((gc)->gch.nextgc))
+  |  |   90|   337k|#define gcnext(gc)	(gcref((gc)->gch.nextgc))
   |  |  ------------------
-  |  |  |  |   67|   338k|#define gcref(r)	((GCobj *)(r).gcptr64)
+  |  |  |  |   67|   337k|#define gcref(r)	((GCobj *)(r).gcptr64)
   |  |  ------------------
   ------------------
-  351|   338k|    }
+  351|   337k|    }
   352|  3.22M|#if LUAJIT_SECURITY_STRHASH
   353|       |    /* Rehash chain if there are too many collisions. */
   354|  3.22M|    if (LJ_UNLIKELY(coll > LJ_STR_MAXCOLL) && !hashalg) {
@@ -9348,15 +9348,15 @@ lj_str.c:lj_str_alloc:
   296|       |#elif STRID_RESEED_INTERVAL
   297|  3.22M|  if (!g->str.idreseed--) {
   ------------------
-  |  Branch (297:7): [True: 74.4k, False: 3.15M]
+  |  Branch (297:7): [True: 74.6k, False: 3.15M]
   ------------------
-  298|  74.4k|    uint64_t r = lj_prng_u64(&g->prng);
-  299|  74.4k|    g->str.id = (StrID)r;
-  300|  74.4k|    g->str.idreseed = (uint8_t)(r >> (64 - STRID_RESEED_INTERVAL));
+  298|  74.6k|    uint64_t r = lj_prng_u64(&g->prng);
+  299|  74.6k|    g->str.id = (StrID)r;
+  300|  74.6k|    g->str.idreseed = (uint8_t)(r >> (64 - STRID_RESEED_INTERVAL));
   ------------------
-  |  |  276|  74.4k|#define STRID_RESEED_INTERVAL	8
+  |  |  276|  74.6k|#define STRID_RESEED_INTERVAL	8
   ------------------
-  301|  74.4k|  }
+  301|  74.6k|  }
   302|  3.22M|  s->sid = g->str.id++;
   303|       |#else
   304|       |  s->sid = (StrID)lj_prng_u64(&g->prng);
